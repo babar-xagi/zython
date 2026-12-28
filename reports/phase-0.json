@@ -1,0 +1,308 @@
+{
+  "aggregate": {
+    "loops": 16,
+    "ns_per_call": [
+      4263323,
+      4851934,
+      5166921,
+      4500538,
+      4856859,
+      3969043,
+      4230990,
+      3889589,
+      4312776
+    ],
+    "median_ns": 4312776,
+    "exe_samples": 283,
+    "top": [
+      [
+        "generated_cases.c.h/_PyEval_EvalFrameDefault",
+        43
+      ],
+      [
+        "longobject.c/long_from_string_base",
+        12
+      ],
+      [
+        "obmalloc.c/arena_map_is_used",
+        11
+      ],
+      [
+        "obmalloc.c/pymalloc_alloc",
+        11
+      ],
+      [
+        "dictobject.c/_Py_dict_lookup",
+        10
+      ],
+      [
+        "refcount.h/_Py_IsImmortal",
+        8
+      ],
+      [
+        "longobject.c/long_from_non_binary_base",
+        8
+      ],
+      [
+        "unicodeobject.c/PyUnicode_New",
+        8
+      ]
+    ]
+  },
+  "int_loop": {
+    "loops": 64,
+    "ns_per_call": [
+      830243,
+      779315,
+      1071627,
+      942827,
+      1153033,
+      1060735,
+      1095015,
+      1382201,
+      1163493
+    ],
+    "median_ns": 1071627,
+    "exe_samples": 300,
+    "top": [
+      [
+        "generated_cases.c.h/_PyEval_EvalFrameDefault",
+        76
+      ],
+      [
+        "pycore_freelist.h/_PyFreeList_PopNoStats",
+        24
+      ],
+      [
+        "pycore_object.h/Py_DECREF_MORTAL",
+        23
+      ],
+      [
+        "pycore_long.h/_PyLong_CheckExactAndCompact",
+        21
+      ],
+      [
+        "object.c/_Py_Dealloc",
+        16
+      ],
+      [
+        "longobject.c/medium_from_stwodigits",
+        14
+      ],
+      [
+        "pycore_pystate.h/_PyInterpreterState_GET",
+        13
+      ],
+      [
+        "pycore_freelist.h/_PyFreeList_Push",
+        13
+      ]
+    ]
+  },
+  "dict_hits": {
+    "loops": 256,
+    "ns_per_call": [
+      433258,
+      416658,
+      471041,
+      558989,
+      481851,
+      480080,
+      503505,
+      431847,
+      498269
+    ],
+    "median_ns": 480080,
+    "exe_samples": 289,
+    "top": [
+      [
+        "generated_cases.c.h/_PyEval_EvalFrameDefault",
+        71
+      ],
+      [
+        "dictobject.c/compare_unicode_unicode",
+        31
+      ],
+      [
+        "dictobject.c/_Py_dict_lookup",
+        30
+      ],
+      [
+        "eq.h/unicode_eq",
+        12
+      ],
+      [
+        "pycore_object.h/Py_DECREF_MORTAL",
+        11
+      ],
+      [
+        "dictobject.c/do_lookup",
+        10
+      ],
+      [
+        "unicodeobject.h/PyUnicode_GET_LENGTH",
+        9
+      ],
+      [
+        "refcount.h/Py_INCREF",
+        9
+      ]
+    ]
+  },
+  "str_count": {
+    "loops": 128,
+    "ns_per_call": [
+      574008,
+      609851,
+      555297,
+      493103,
+      609948,
+      680886,
+      838349,
+      1167331,
+      634922
+    ],
+    "median_ns": 609948,
+    "exe_samples": 300,
+    "top": [
+      [
+        "fastsearch.h/ucs1lib_count_char_no_maxcount",
+        298
+      ],
+      [
+        "object.c/_Py_Dealloc",
+        1
+      ],
+      [
+        "pytime.c/PyTime_AsSecondsDouble",
+        1
+      ]
+    ]
+  },
+  "bytes_count": {
+    "loops": 128,
+    "ns_per_call": [
+      391774,
+      463118,
+      422090,
+      352932,
+      467960,
+      433832,
+      421339,
+      414756,
+      426420
+    ],
+    "median_ns": 422090,
+    "exe_samples": 299,
+    "top": [
+      [
+        "fastsearch.h/stringlib_count_char_no_maxcount",
+        298
+      ],
+      [
+        "generated_cases.c.h/_PyEval_EvalFrameDefault",
+        1
+      ]
+    ]
+  },
+  "json_loads": {
+    "loops": 32,
+    "ns_per_call": [
+      2770913,
+      2742352,
+      2849139,
+      2343710,
+      3737379,
+      2743943,
+      2609375,
+      2675167,
+      3332827
+    ],
+    "median_ns": 2743943,
+    "exe_samples": 222,
+    "top": [
+      [
+        "pyhash.c/siphash13",
+        18
+      ],
+      [
+        "unicodeobject.c/PyUnicode_New",
+        17
+      ],
+      [
+        "dictobject.c/_Py_dict_lookup",
+        14
+      ],
+      [
+        "obmalloc.c/pymalloc_alloc",
+        13
+      ],
+      [
+        "pycore_gc.h/_PyObject_IS_GC",
+        11
+      ],
+      [
+        "dictobject.c/dict_setdefault_ref_lock_held",
+        10
+      ],
+      [
+        "obmalloc.c/arena_map_is_used",
+        8
+      ],
+      [
+        "unicodeobject.c/unicode_hash",
+        7
+      ]
+    ]
+  },
+  "compile": {
+    "loops": 32,
+    "ns_per_call": [
+      2492950,
+      2233325,
+      2831674,
+      2814126,
+      2628408,
+      2216265,
+      2744234,
+      2485753,
+      2730439
+    ],
+    "median_ns": 2628408,
+    "exe_samples": 267,
+    "top": [
+      [
+        "pegen.c/_PyPegen_is_memoized",
+        22
+      ],
+      [
+        "pegen.c/_PyPegen_expect_token",
+        21
+      ],
+      [
+        "pegen.c/_PyPegen_insert_memo",
+        12
+      ],
+      [
+        "lexer.c/_PyLexer_get_normal",
+        7
+      ],
+      [
+        "parser.c/atom_rule",
+        6
+      ],
+      [
+        "instruction_sequence.c/_PyInstructionSequence_Addop",
+        6
+      ],
+      [
+        "pyarena.c/block_alloc",
+        6
+      ],
+      [
+        "parser.c/_PyPegen_factor_rule",
+        5
+      ]
+    ]
+  }
+}

@@ -1,0 +1,1160 @@
+CPython path	Initial group	Status	Zig destination or disposition	Verification evidence
+Doc/includes/capi-extension/spammodule-01.c	Examples	planned	-	-
+Doc/includes/newtypes/custom.c	Examples	planned	-	-
+Doc/includes/newtypes/custom2.c	Examples	planned	-	-
+Doc/includes/newtypes/custom3.c	Examples	planned	-	-
+Doc/includes/newtypes/custom4.c	Examples	planned	-	-
+Doc/includes/newtypes/sublist.c	Examples	planned	-	-
+Doc/includes/run-func.c	Examples	planned	-	-
+Doc/includes/typestruct.h	Examples	planned	-	-
+Include/Python.h	API and internals	planned	-	-
+Include/abstract.h	API and internals	planned	-	-
+Include/audit.h	API and internals	planned	-	-
+Include/bltinmodule.h	API and internals	planned	-	-
+Include/boolobject.h	API and internals	planned	-	-
+Include/bytearrayobject.h	API and internals	planned	-	-
+Include/bytesobject.h	API and internals	planned	-	-
+Include/ceval.h	API and internals	planned	-	-
+Include/codecs.h	API and internals	planned	-	-
+Include/compile.h	API and internals	planned	-	-
+Include/complexobject.h	API and internals	planned	-	-
+Include/cpython/abstract.h	API and internals	planned	-	-
+Include/cpython/audit.h	API and internals	planned	-	-
+Include/cpython/bytearrayobject.h	API and internals	planned	-	-
+Include/cpython/bytesobject.h	API and internals	planned	-	-
+Include/cpython/cellobject.h	API and internals	planned	-	-
+Include/cpython/ceval.h	API and internals	planned	-	-
+Include/cpython/classobject.h	API and internals	planned	-	-
+Include/cpython/code.h	API and internals	planned	-	-
+Include/cpython/compile.h	API and internals	planned	-	-
+Include/cpython/complexobject.h	API and internals	planned	-	-
+Include/cpython/context.h	API and internals	planned	-	-
+Include/cpython/critical_section.h	API and internals	planned	-	-
+Include/cpython/descrobject.h	API and internals	planned	-	-
+Include/cpython/dictobject.h	API and internals	planned	-	-
+Include/cpython/fileobject.h	API and internals	planned	-	-
+Include/cpython/fileutils.h	API and internals	planned	-	-
+Include/cpython/floatobject.h	API and internals	planned	-	-
+Include/cpython/frameobject.h	API and internals	planned	-	-
+Include/cpython/funcobject.h	API and internals	planned	-	-
+Include/cpython/genobject.h	API and internals	planned	-	-
+Include/cpython/import.h	API and internals	planned	-	-
+Include/cpython/initconfig.h	API and internals	planned	-	-
+Include/cpython/listobject.h	API and internals	planned	-	-
+Include/cpython/longintrepr.h	API and internals	planned	-	-
+Include/cpython/longobject.h	API and internals	planned	-	-
+Include/cpython/marshal.h	API and internals	planned	-	-
+Include/cpython/memoryobject.h	API and internals	planned	-	-
+Include/cpython/methodobject.h	API and internals	planned	-	-
+Include/cpython/modsupport.h	API and internals	planned	-	-
+Include/cpython/monitoring.h	API and internals	planned	-	-
+Include/cpython/object.h	API and internals	planned	-	-
+Include/cpython/objimpl.h	API and internals	planned	-	-
+Include/cpython/odictobject.h	API and internals	planned	-	-
+Include/cpython/picklebufobject.h	API and internals	planned	-	-
+Include/cpython/pthread_stubs.h	API and internals	planned	-	-
+Include/cpython/pyatomic.h	API and internals	planned	-	-
+Include/cpython/pyatomic_gcc.h	API and internals	planned	-	-
+Include/cpython/pyatomic_msc.h	API and internals	planned	-	-
+Include/cpython/pyatomic_std.h	API and internals	planned	-	-
+Include/cpython/pyctype.h	API and internals	planned	-	-
+Include/cpython/pydebug.h	API and internals	planned	-	-
+Include/cpython/pyerrors.h	API and internals	planned	-	-
+Include/cpython/pyfpe.h	API and internals	planned	-	-
+Include/cpython/pyframe.h	API and internals	planned	-	-
+Include/cpython/pyhash.h	API and internals	planned	-	-
+Include/cpython/pylifecycle.h	API and internals	planned	-	-
+Include/cpython/pylock.h	API and internals	planned	-	-
+Include/cpython/pymem.h	API and internals	planned	-	-
+Include/cpython/pystate.h	API and internals	planned	-	-
+Include/cpython/pystats.h	API and internals	planned	-	-
+Include/cpython/pythonrun.h	API and internals	planned	-	-
+Include/cpython/pythread.h	API and internals	planned	-	-
+Include/cpython/pytime.h	API and internals	planned	-	-
+Include/cpython/sentinelobject.h	API and internals	planned	-	-
+Include/cpython/setobject.h	API and internals	planned	-	-
+Include/cpython/sliceobject.h	API and internals	planned	-	-
+Include/cpython/structseq.h	API and internals	planned	-	-
+Include/cpython/traceback.h	API and internals	planned	-	-
+Include/cpython/tracemalloc.h	API and internals	planned	-	-
+Include/cpython/tupleobject.h	API and internals	planned	-	-
+Include/cpython/unicodeobject.h	API and internals	planned	-	-
+Include/cpython/warnings.h	API and internals	planned	-	-
+Include/cpython/weakrefobject.h	API and internals	planned	-	-
+Include/critical_section.h	API and internals	planned	-	-
+Include/datetime.h	API and internals	planned	-	-
+Include/descrobject.h	API and internals	planned	-	-
+Include/dictobject.h	API and internals	planned	-	-
+Include/dynamic_annotations.h	API and internals	planned	-	-
+Include/enumobject.h	API and internals	planned	-	-
+Include/errcode.h	API and internals	planned	-	-
+Include/exports.h	API and internals	planned	-	-
+Include/fileobject.h	API and internals	planned	-	-
+Include/fileutils.h	API and internals	planned	-	-
+Include/floatobject.h	API and internals	planned	-	-
+Include/frameobject.h	API and internals	planned	-	-
+Include/genericaliasobject.h	API and internals	planned	-	-
+Include/import.h	API and internals	planned	-	-
+Include/internal/mimalloc/mimalloc-stats.h	Bundled	planned	-	-
+Include/internal/mimalloc/mimalloc.h	Bundled	planned	-	-
+Include/internal/mimalloc/mimalloc/atomic.h	Bundled	planned	-	-
+Include/internal/mimalloc/mimalloc/internal.h	Bundled	planned	-	-
+Include/internal/mimalloc/mimalloc/prim.h	Bundled	planned	-	-
+Include/internal/mimalloc/mimalloc/track.h	Bundled	planned	-	-
+Include/internal/mimalloc/mimalloc/types.h	Bundled	planned	-	-
+Include/internal/pycore_abstract.h	API and internals	planned	-	-
+Include/internal/pycore_asdl.h	API and internals	planned	-	-
+Include/internal/pycore_ast.h	API and internals	planned	-	-
+Include/internal/pycore_ast_state.h	API and internals	planned	-	-
+Include/internal/pycore_atexit.h	API and internals	planned	-	-
+Include/internal/pycore_audit.h	API and internals	planned	-	-
+Include/internal/pycore_backoff.h	API and internals	planned	-	-
+Include/internal/pycore_bitutils.h	API and internals	planned	-	-
+Include/internal/pycore_blocks_output_buffer.h	API and internals	planned	-	-
+Include/internal/pycore_brc.h	API and internals	planned	-	-
+Include/internal/pycore_bytes_methods.h	API and internals	planned	-	-
+Include/internal/pycore_bytesobject.h	API and internals	planned	-	-
+Include/internal/pycore_c_array.h	API and internals	planned	-	-
+Include/internal/pycore_call.h	API and internals	planned	-	-
+Include/internal/pycore_capsule.h	API and internals	planned	-	-
+Include/internal/pycore_cell.h	API and internals	planned	-	-
+Include/internal/pycore_ceval.h	API and internals	planned	-	-
+Include/internal/pycore_ceval_state.h	API and internals	planned	-	-
+Include/internal/pycore_code.h	API and internals	planned	-	-
+Include/internal/pycore_codecs.h	API and internals	planned	-	-
+Include/internal/pycore_compile.h	API and internals	planned	-	-
+Include/internal/pycore_complexobject.h	API and internals	planned	-	-
+Include/internal/pycore_condvar.h	API and internals	planned	-	-
+Include/internal/pycore_context.h	API and internals	planned	-	-
+Include/internal/pycore_critical_section.h	API and internals	planned	-	-
+Include/internal/pycore_crossinterp.h	API and internals	planned	-	-
+Include/internal/pycore_crossinterp_data_registry.h	API and internals	planned	-	-
+Include/internal/pycore_debug_offsets.h	API and internals	planned	-	-
+Include/internal/pycore_descrobject.h	API and internals	planned	-	-
+Include/internal/pycore_dict.h	API and internals	planned	-	-
+Include/internal/pycore_dict_state.h	API and internals	planned	-	-
+Include/internal/pycore_dtoa.h	API and internals	planned	-	-
+Include/internal/pycore_emscripten_signal.h	API and internals	planned	-	-
+Include/internal/pycore_exceptions.h	API and internals	planned	-	-
+Include/internal/pycore_faulthandler.h	API and internals	planned	-	-
+Include/internal/pycore_fileutils.h	API and internals	planned	-	-
+Include/internal/pycore_fileutils_windows.h	API and internals	planned	-	-
+Include/internal/pycore_floatobject.h	API and internals	planned	-	-
+Include/internal/pycore_flowgraph.h	API and internals	planned	-	-
+Include/internal/pycore_format.h	API and internals	planned	-	-
+Include/internal/pycore_frame.h	API and internals	planned	-	-
+Include/internal/pycore_freelist.h	API and internals	planned	-	-
+Include/internal/pycore_freelist_state.h	API and internals	planned	-	-
+Include/internal/pycore_function.h	API and internals	planned	-	-
+Include/internal/pycore_gc.h	API and internals	planned	-	-
+Include/internal/pycore_genobject.h	API and internals	planned	-	-
+Include/internal/pycore_getopt.h	API and internals	planned	-	-
+Include/internal/pycore_gil.h	API and internals	planned	-	-
+Include/internal/pycore_global_objects.h	API and internals	planned	-	-
+Include/internal/pycore_global_objects_fini.h	API and internals	planned	-	-
+Include/internal/pycore_global_objects_fini_generated.h	API and internals	planned	-	-
+Include/internal/pycore_global_strings.h	API and internals	planned	-	-
+Include/internal/pycore_hamt.h	API and internals	planned	-	-
+Include/internal/pycore_hashtable.h	API and internals	planned	-	-
+Include/internal/pycore_import.h	API and internals	planned	-	-
+Include/internal/pycore_importdl.h	API and internals	planned	-	-
+Include/internal/pycore_index_pool.h	API and internals	planned	-	-
+Include/internal/pycore_initconfig.h	API and internals	planned	-	-
+Include/internal/pycore_instruction_sequence.h	API and internals	planned	-	-
+Include/internal/pycore_instruments.h	API and internals	planned	-	-
+Include/internal/pycore_interp.h	API and internals	planned	-	-
+Include/internal/pycore_interp_structs.h	API and internals	planned	-	-
+Include/internal/pycore_interpframe.h	API and internals	planned	-	-
+Include/internal/pycore_interpframe_structs.h	API and internals	planned	-	-
+Include/internal/pycore_interpolation.h	API and internals	planned	-	-
+Include/internal/pycore_intrinsics.h	API and internals	planned	-	-
+Include/internal/pycore_iterobject.h	API and internals	planned	-	-
+Include/internal/pycore_jit.h	API and internals	planned	-	-
+Include/internal/pycore_jit_publish.h	API and internals	planned	-	-
+Include/internal/pycore_jit_unwind.h	API and internals	planned	-	-
+Include/internal/pycore_lazyimportobject.h	API and internals	planned	-	-
+Include/internal/pycore_list.h	API and internals	planned	-	-
+Include/internal/pycore_llist.h	API and internals	planned	-	-
+Include/internal/pycore_lock.h	API and internals	planned	-	-
+Include/internal/pycore_long.h	API and internals	planned	-	-
+Include/internal/pycore_magic_number.h	API and internals	planned	-	-
+Include/internal/pycore_memoryobject.h	API and internals	planned	-	-
+Include/internal/pycore_mimalloc.h	API and internals	planned	-	-
+Include/internal/pycore_mmap.h	API and internals	planned	-	-
+Include/internal/pycore_modsupport.h	API and internals	planned	-	-
+Include/internal/pycore_moduleobject.h	API and internals	planned	-	-
+Include/internal/pycore_namespace.h	API and internals	planned	-	-
+Include/internal/pycore_object.h	API and internals	planned	-	-
+Include/internal/pycore_object_alloc.h	API and internals	planned	-	-
+Include/internal/pycore_object_deferred.h	API and internals	planned	-	-
+Include/internal/pycore_object_stack.h	API and internals	planned	-	-
+Include/internal/pycore_object_state.h	API and internals	planned	-	-
+Include/internal/pycore_obmalloc.h	API and internals	planned	-	-
+Include/internal/pycore_obmalloc_init.h	API and internals	planned	-	-
+Include/internal/pycore_opcode_metadata.h	API and internals	planned	-	-
+Include/internal/pycore_opcode_utils.h	API and internals	planned	-	-
+Include/internal/pycore_optimizer.h	API and internals	planned	-	-
+Include/internal/pycore_parking_lot.h	API and internals	planned	-	-
+Include/internal/pycore_parser.h	API and internals	planned	-	-
+Include/internal/pycore_pathconfig.h	API and internals	planned	-	-
+Include/internal/pycore_pyarena.h	API and internals	planned	-	-
+Include/internal/pycore_pyatomic_ft_wrappers.h	API and internals	planned	-	-
+Include/internal/pycore_pybuffer.h	API and internals	planned	-	-
+Include/internal/pycore_pyerrors.h	API and internals	planned	-	-
+Include/internal/pycore_pyhash.h	API and internals	planned	-	-
+Include/internal/pycore_pylifecycle.h	API and internals	planned	-	-
+Include/internal/pycore_pymath.h	API and internals	planned	-	-
+Include/internal/pycore_pymem.h	API and internals	planned	-	-
+Include/internal/pycore_pymem_init.h	API and internals	planned	-	-
+Include/internal/pycore_pystate.h	API and internals	planned	-	-
+Include/internal/pycore_pystats.h	API and internals	planned	-	-
+Include/internal/pycore_pythonrun.h	API and internals	planned	-	-
+Include/internal/pycore_pythread.h	API and internals	planned	-	-
+Include/internal/pycore_qsbr.h	API and internals	planned	-	-
+Include/internal/pycore_range.h	API and internals	planned	-	-
+Include/internal/pycore_runtime.h	API and internals	planned	-	-
+Include/internal/pycore_runtime_init.h	API and internals	planned	-	-
+Include/internal/pycore_runtime_init_generated.h	API and internals	planned	-	-
+Include/internal/pycore_runtime_structs.h	API and internals	planned	-	-
+Include/internal/pycore_semaphore.h	API and internals	planned	-	-
+Include/internal/pycore_setobject.h	API and internals	planned	-	-
+Include/internal/pycore_signal.h	API and internals	planned	-	-
+Include/internal/pycore_sliceobject.h	API and internals	planned	-	-
+Include/internal/pycore_slots.h	API and internals	planned	-	-
+Include/internal/pycore_slots_generated.h	API and internals	planned	-	-
+Include/internal/pycore_stackref.h	API and internals	planned	-	-
+Include/internal/pycore_stats.h	API and internals	planned	-	-
+Include/internal/pycore_strhex.h	API and internals	planned	-	-
+Include/internal/pycore_structs.h	API and internals	planned	-	-
+Include/internal/pycore_structseq.h	API and internals	planned	-	-
+Include/internal/pycore_symtable.h	API and internals	planned	-	-
+Include/internal/pycore_sysmodule.h	API and internals	planned	-	-
+Include/internal/pycore_template.h	API and internals	planned	-	-
+Include/internal/pycore_time.h	API and internals	planned	-	-
+Include/internal/pycore_token.h	API and internals	planned	-	-
+Include/internal/pycore_traceback.h	API and internals	planned	-	-
+Include/internal/pycore_tracemalloc.h	API and internals	planned	-	-
+Include/internal/pycore_tstate.h	API and internals	planned	-	-
+Include/internal/pycore_tuple.h	API and internals	planned	-	-
+Include/internal/pycore_typecache.h	API and internals	planned	-	-
+Include/internal/pycore_typedefs.h	API and internals	planned	-	-
+Include/internal/pycore_typeobject.h	API and internals	planned	-	-
+Include/internal/pycore_typevarobject.h	API and internals	planned	-	-
+Include/internal/pycore_ucnhash.h	API and internals	planned	-	-
+Include/internal/pycore_unicodectype.h	API and internals	planned	-	-
+Include/internal/pycore_unicodeobject.h	API and internals	planned	-	-
+Include/internal/pycore_unicodeobject_generated.h	API and internals	planned	-	-
+Include/internal/pycore_unionobject.h	API and internals	planned	-	-
+Include/internal/pycore_uniqueid.h	API and internals	planned	-	-
+Include/internal/pycore_uop.h	API and internals	planned	-	-
+Include/internal/pycore_uop_ids.h	API and internals	planned	-	-
+Include/internal/pycore_uop_metadata.h	API and internals	planned	-	-
+Include/internal/pycore_warnings.h	API and internals	planned	-	-
+Include/internal/pycore_wasm_trampoline.h	API and internals	planned	-	-
+Include/internal/pycore_weakref.h	API and internals	planned	-	-
+Include/intrcheck.h	API and internals	planned	-	-
+Include/iterobject.h	API and internals	planned	-	-
+Include/listobject.h	API and internals	planned	-	-
+Include/longobject.h	API and internals	planned	-	-
+Include/marshal.h	API and internals	planned	-	-
+Include/memoryobject.h	API and internals	planned	-	-
+Include/methodobject.h	API and internals	planned	-	-
+Include/modsupport.h	API and internals	planned	-	-
+Include/moduleobject.h	API and internals	planned	-	-
+Include/object.h	API and internals	planned	-	-
+Include/objimpl.h	API and internals	planned	-	-
+Include/opcode.h	API and internals	planned	-	-
+Include/opcode_ids.h	API and internals	planned	-	-
+Include/osdefs.h	API and internals	planned	-	-
+Include/osmodule.h	API and internals	planned	-	-
+Include/patchlevel.h	API and internals	planned	-	-
+Include/py_curses.h	API and internals	planned	-	-
+Include/pyabi.h	API and internals	planned	-	-
+Include/pyatomic.h	API and internals	planned	-	-
+Include/pybuffer.h	API and internals	planned	-	-
+Include/pycapsule.h	API and internals	planned	-	-
+Include/pyconstant.h	API and internals	planned	-	-
+Include/pydtrace.h	API and internals	planned	-	-
+Include/pyerrors.h	API and internals	planned	-	-
+Include/pyexpat.h	API and internals	planned	-	-
+Include/pyframe.h	API and internals	planned	-	-
+Include/pyhash.h	API and internals	planned	-	-
+Include/pylifecycle.h	API and internals	planned	-	-
+Include/pymacconfig.h	API and internals	planned	-	-
+Include/pymacro.h	API and internals	planned	-	-
+Include/pymath.h	API and internals	planned	-	-
+Include/pymem.h	API and internals	planned	-	-
+Include/pyport.h	API and internals	planned	-	-
+Include/pystate.h	API and internals	planned	-	-
+Include/pystats.h	API and internals	planned	-	-
+Include/pystrcmp.h	API and internals	planned	-	-
+Include/pystrtod.h	API and internals	planned	-	-
+Include/pythonrun.h	API and internals	planned	-	-
+Include/pythread.h	API and internals	planned	-	-
+Include/pytypedefs.h	API and internals	planned	-	-
+Include/rangeobject.h	API and internals	planned	-	-
+Include/refcount.h	API and internals	planned	-	-
+Include/setobject.h	API and internals	planned	-	-
+Include/sliceobject.h	API and internals	planned	-	-
+Include/slots.h	API and internals	planned	-	-
+Include/slots_generated.h	API and internals	planned	-	-
+Include/structmember.h	API and internals	planned	-	-
+Include/structseq.h	API and internals	planned	-	-
+Include/sysmodule.h	API and internals	planned	-	-
+Include/traceback.h	API and internals	planned	-	-
+Include/tupleobject.h	API and internals	planned	-	-
+Include/unicodeobject.h	API and internals	planned	-	-
+Include/warnings.h	API and internals	planned	-	-
+Include/weakrefobject.h	API and internals	planned	-	-
+Lib/test/clinic.test.c	Tests	planned	-	-
+Lib/test/test_cext/extension.c	Tests	planned	-	-
+Mac/PythonLauncher/FileSettings.h	Platform support	planned	-	-
+Mac/PythonLauncher/MyAppDelegate.h	Platform support	planned	-	-
+Mac/PythonLauncher/MyDocument.h	Platform support	planned	-	-
+Mac/PythonLauncher/PreferencesWindowController.h	Platform support	planned	-	-
+Mac/PythonLauncher/doscript.h	Platform support	planned	-	-
+Mac/Tools/pythonw.c	Platform support	planned	-	-
+Misc/platform_triplet.c	Build support	planned	-	-
+Modules/_abc.c	Modules	planned	-	-
+Modules/_asynciomodule.c	Modules	planned	-	-
+Modules/_bisectmodule.c	Modules	planned	-	-
+Modules/_bz2module.c	Modules	planned	-	-
+Modules/_codecsmodule.c	Modules	planned	-	-
+Modules/_collectionsmodule.c	Modules	planned	-	-
+Modules/_csv.c	Modules	planned	-	-
+Modules/_ctypes/_ctypes.c	Modules	planned	-	-
+Modules/_ctypes/_ctypes_test.c	Modules	planned	-	-
+Modules/_ctypes/_ctypes_test.h	Modules	planned	-	-
+Modules/_ctypes/_ctypes_test_generated.c.h	Generator review	planned	-	-
+Modules/_ctypes/callbacks.c	Modules	planned	-	-
+Modules/_ctypes/callproc.c	Modules	planned	-	-
+Modules/_ctypes/cfield.c	Modules	planned	-	-
+Modules/_ctypes/clinic/_ctypes.c.h	Argument Clinic	planned	-	-
+Modules/_ctypes/clinic/callproc.c.h	Argument Clinic	planned	-	-
+Modules/_ctypes/clinic/cfield.c.h	Argument Clinic	planned	-	-
+Modules/_ctypes/ctypes.h	Modules	planned	-	-
+Modules/_ctypes/malloc_closure.c	Modules	planned	-	-
+Modules/_ctypes/stgdict.c	Modules	planned	-	-
+Modules/_curses_panel.c	Modules	planned	-	-
+Modules/_cursesmodule.c	Modules	planned	-	-
+Modules/_datetimemodule.c	Modules	planned	-	-
+Modules/_dbmmodule.c	Modules	planned	-	-
+Modules/_decimal/_decimal.c	Modules	planned	-	-
+Modules/_decimal/clinic/_decimal.c.h	Argument Clinic	planned	-	-
+Modules/_decimal/windows/mpdecimal.h	Modules	planned	-	-
+Modules/_elementtree.c	Modules	planned	-	-
+Modules/_functoolsmodule.c	Modules	planned	-	-
+Modules/_gdbmmodule.c	Modules	planned	-	-
+Modules/_hacl/Hacl_HMAC.c	Bundled	planned	-	-
+Modules/_hacl/Hacl_HMAC.h	Bundled	planned	-	-
+Modules/_hacl/Hacl_Hash_Blake2b.c	Bundled	planned	-	-
+Modules/_hacl/Hacl_Hash_Blake2b.h	Bundled	planned	-	-
+Modules/_hacl/Hacl_Hash_Blake2b_Simd256.c	Bundled	planned	-	-
+Modules/_hacl/Hacl_Hash_Blake2b_Simd256.h	Bundled	planned	-	-
+Modules/_hacl/Hacl_Hash_Blake2b_Simd256_universal2.c	Bundled	planned	-	-
+Modules/_hacl/Hacl_Hash_Blake2s.c	Bundled	planned	-	-
+Modules/_hacl/Hacl_Hash_Blake2s.h	Bundled	planned	-	-
+Modules/_hacl/Hacl_Hash_Blake2s_Simd128.c	Bundled	planned	-	-
+Modules/_hacl/Hacl_Hash_Blake2s_Simd128.h	Bundled	planned	-	-
+Modules/_hacl/Hacl_Hash_Blake2s_Simd128_universal2.c	Bundled	planned	-	-
+Modules/_hacl/Hacl_Hash_MD5.c	Bundled	planned	-	-
+Modules/_hacl/Hacl_Hash_MD5.h	Bundled	planned	-	-
+Modules/_hacl/Hacl_Hash_SHA1.c	Bundled	planned	-	-
+Modules/_hacl/Hacl_Hash_SHA1.h	Bundled	planned	-	-
+Modules/_hacl/Hacl_Hash_SHA2.c	Bundled	planned	-	-
+Modules/_hacl/Hacl_Hash_SHA2.h	Bundled	planned	-	-
+Modules/_hacl/Hacl_Hash_SHA3.c	Bundled	planned	-	-
+Modules/_hacl/Hacl_Hash_SHA3.h	Bundled	planned	-	-
+Modules/_hacl/Hacl_Streaming_HMAC.c	Bundled	planned	-	-
+Modules/_hacl/Hacl_Streaming_HMAC.h	Bundled	planned	-	-
+Modules/_hacl/Hacl_Streaming_Types.h	Bundled	planned	-	-
+Modules/_hacl/Lib_Memzero0.c	Bundled	planned	-	-
+Modules/_hacl/include/krml/FStar_UInt128_Verified.h	Bundled	planned	-	-
+Modules/_hacl/include/krml/FStar_UInt_8_16_32_64.h	Bundled	planned	-	-
+Modules/_hacl/include/krml/fstar_uint128_struct_endianness.h	Bundled	planned	-	-
+Modules/_hacl/include/krml/internal/compat.h	Bundled	planned	-	-
+Modules/_hacl/include/krml/internal/target.h	Bundled	planned	-	-
+Modules/_hacl/include/krml/internal/types.h	Bundled	planned	-	-
+Modules/_hacl/include/krml/lowstar_endianness.h	Bundled	planned	-	-
+Modules/_hacl/internal/Hacl_HMAC.h	Bundled	planned	-	-
+Modules/_hacl/internal/Hacl_Hash_Blake2b.h	Bundled	planned	-	-
+Modules/_hacl/internal/Hacl_Hash_Blake2b_Simd256.h	Bundled	planned	-	-
+Modules/_hacl/internal/Hacl_Hash_Blake2s.h	Bundled	planned	-	-
+Modules/_hacl/internal/Hacl_Hash_Blake2s_Simd128.h	Bundled	planned	-	-
+Modules/_hacl/internal/Hacl_Hash_MD5.h	Bundled	planned	-	-
+Modules/_hacl/internal/Hacl_Hash_SHA1.h	Bundled	planned	-	-
+Modules/_hacl/internal/Hacl_Hash_SHA2.h	Bundled	planned	-	-
+Modules/_hacl/internal/Hacl_Hash_SHA3.h	Bundled	planned	-	-
+Modules/_hacl/internal/Hacl_Impl_Blake2_Constants.h	Bundled	planned	-	-
+Modules/_hacl/internal/Hacl_Streaming_HMAC.h	Bundled	planned	-	-
+Modules/_hacl/internal/Hacl_Streaming_Types.h	Bundled	planned	-	-
+Modules/_hacl/lib_memzero0.h	Bundled	planned	-	-
+Modules/_hacl/libintvector-shim.h	Bundled	planned	-	-
+Modules/_hacl/libintvector.h	Bundled	planned	-	-
+Modules/_hacl/python_hacl_namespaces.h	Bundled	planned	-	-
+Modules/_hashopenssl.c	Modules	planned	-	-
+Modules/_heapqmodule.c	Modules	planned	-	-
+Modules/_interpchannelsmodule.c	Modules	planned	-	-
+Modules/_interpqueuesmodule.c	Modules	planned	-	-
+Modules/_interpreters_common.h	Modules	planned	-	-
+Modules/_interpretersmodule.c	Modules	planned	-	-
+Modules/_io/_iomodule.c	Modules	planned	-	-
+Modules/_io/_iomodule.h	Modules	planned	-	-
+Modules/_io/bufferedio.c	Modules	planned	-	-
+Modules/_io/bytesio.c	Modules	planned	-	-
+Modules/_io/clinic/_iomodule.c.h	Argument Clinic	planned	-	-
+Modules/_io/clinic/bufferedio.c.h	Argument Clinic	planned	-	-
+Modules/_io/clinic/bytesio.c.h	Argument Clinic	planned	-	-
+Modules/_io/clinic/fileio.c.h	Argument Clinic	planned	-	-
+Modules/_io/clinic/iobase.c.h	Argument Clinic	planned	-	-
+Modules/_io/clinic/stringio.c.h	Argument Clinic	planned	-	-
+Modules/_io/clinic/textio.c.h	Argument Clinic	planned	-	-
+Modules/_io/clinic/winconsoleio.c.h	Argument Clinic	planned	-	-
+Modules/_io/fileio.c	Modules	planned	-	-
+Modules/_io/iobase.c	Modules	planned	-	-
+Modules/_io/stringio.c	Modules	planned	-	-
+Modules/_io/textio.c	Modules	planned	-	-
+Modules/_io/winconsoleio.c	Modules	planned	-	-
+Modules/_json.c	Modules	planned	-	-
+Modules/_localemodule.c	Modules	planned	-	-
+Modules/_lsprof.c	Modules	planned	-	-
+Modules/_lzmamodule.c	Modules	planned	-	-
+Modules/_math.h	Modules	planned	-	-
+Modules/_multiprocessing/clinic/multiprocessing.c.h	Argument Clinic	planned	-	-
+Modules/_multiprocessing/clinic/posixshmem.c.h	Argument Clinic	planned	-	-
+Modules/_multiprocessing/clinic/semaphore.c.h	Argument Clinic	planned	-	-
+Modules/_multiprocessing/multiprocessing.c	Modules	planned	-	-
+Modules/_multiprocessing/multiprocessing.h	Modules	planned	-	-
+Modules/_multiprocessing/posixshmem.c	Modules	planned	-	-
+Modules/_multiprocessing/semaphore.c	Modules	planned	-	-
+Modules/_opcode.c	Modules	planned	-	-
+Modules/_openssl_mem.h	Modules	planned	-	-
+Modules/_operator.c	Modules	planned	-	-
+Modules/_pickle.c	Modules	planned	-	-
+Modules/_posixsubprocess.c	Modules	planned	-	-
+Modules/_queuemodule.c	Modules	planned	-	-
+Modules/_randommodule.c	Modules	planned	-	-
+Modules/_remote_debugging/_remote_debugging.h	Modules	planned	-	-
+Modules/_remote_debugging/asyncio.c	Modules	planned	-	-
+Modules/_remote_debugging/binary_io.h	Modules	planned	-	-
+Modules/_remote_debugging/binary_io_reader.c	Modules	planned	-	-
+Modules/_remote_debugging/binary_io_writer.c	Modules	planned	-	-
+Modules/_remote_debugging/clinic/module.c.h	Argument Clinic	planned	-	-
+Modules/_remote_debugging/code_objects.c	Modules	planned	-	-
+Modules/_remote_debugging/debug_offsets_validation.h	Modules	planned	-	-
+Modules/_remote_debugging/frame_cache.c	Modules	planned	-	-
+Modules/_remote_debugging/frames.c	Modules	planned	-	-
+Modules/_remote_debugging/gc_stats.c	Modules	planned	-	-
+Modules/_remote_debugging/gc_stats.h	Modules	planned	-	-
+Modules/_remote_debugging/interpreters.c	Modules	planned	-	-
+Modules/_remote_debugging/module.c	Modules	planned	-	-
+Modules/_remote_debugging/object_reading.c	Modules	planned	-	-
+Modules/_remote_debugging/subprocess.c	Modules	planned	-	-
+Modules/_remote_debugging/threads.c	Modules	planned	-	-
+Modules/_scproxy.c	Modules	planned	-	-
+Modules/_sqlite/blob.c	Modules	planned	-	-
+Modules/_sqlite/blob.h	Modules	planned	-	-
+Modules/_sqlite/clinic/_sqlite3.connect.c.h	Argument Clinic	planned	-	-
+Modules/_sqlite/clinic/blob.c.h	Argument Clinic	planned	-	-
+Modules/_sqlite/clinic/connection.c.h	Argument Clinic	planned	-	-
+Modules/_sqlite/clinic/cursor.c.h	Argument Clinic	planned	-	-
+Modules/_sqlite/clinic/module.c.h	Argument Clinic	planned	-	-
+Modules/_sqlite/clinic/row.c.h	Argument Clinic	planned	-	-
+Modules/_sqlite/connection.c	Modules	planned	-	-
+Modules/_sqlite/connection.h	Modules	planned	-	-
+Modules/_sqlite/cursor.c	Modules	planned	-	-
+Modules/_sqlite/cursor.h	Modules	planned	-	-
+Modules/_sqlite/microprotocols.c	Modules	planned	-	-
+Modules/_sqlite/microprotocols.h	Modules	planned	-	-
+Modules/_sqlite/module.c	Modules	planned	-	-
+Modules/_sqlite/module.h	Modules	planned	-	-
+Modules/_sqlite/prepare_protocol.c	Modules	planned	-	-
+Modules/_sqlite/prepare_protocol.h	Modules	planned	-	-
+Modules/_sqlite/row.c	Modules	planned	-	-
+Modules/_sqlite/row.h	Modules	planned	-	-
+Modules/_sqlite/statement.c	Modules	planned	-	-
+Modules/_sqlite/statement.h	Modules	planned	-	-
+Modules/_sqlite/util.c	Modules	planned	-	-
+Modules/_sqlite/util.h	Modules	planned	-	-
+Modules/_sre/clinic/sre.c.h	Argument Clinic	planned	-	-
+Modules/_sre/sre.c	Modules	planned	-	-
+Modules/_sre/sre.h	Modules	planned	-	-
+Modules/_sre/sre_constants.h	Modules	planned	-	-
+Modules/_sre/sre_lib.h	Modules	planned	-	-
+Modules/_sre/sre_targets.h	Modules	planned	-	-
+Modules/_ssl.c	Modules	planned	-	-
+Modules/_ssl.h	Modules	planned	-	-
+Modules/_ssl/cert.c	Modules	planned	-	-
+Modules/_ssl/clinic/cert.c.h	Argument Clinic	planned	-	-
+Modules/_ssl/debughelpers.c	Modules	planned	-	-
+Modules/_ssl/distrusted_spki.h	Modules	planned	-	-
+Modules/_ssl/misc.c	Modules	planned	-	-
+Modules/_ssl_data_111.h	Modules	planned	-	-
+Modules/_ssl_data_300.h	Modules	planned	-	-
+Modules/_ssl_data_340.h	Modules	planned	-	-
+Modules/_ssl_data_36.h	Modules	planned	-	-
+Modules/_ssl_data_40.h	Modules	planned	-	-
+Modules/_stat.c	Modules	planned	-	-
+Modules/_statisticsmodule.c	Modules	planned	-	-
+Modules/_struct.c	Modules	planned	-	-
+Modules/_suggestions.c	Modules	planned	-	-
+Modules/_sysconfig.c	Modules	planned	-	-
+Modules/_testbuffer.c	Tests	planned	-	-
+Modules/_testcapi/abstract.c	Tests	planned	-	-
+Modules/_testcapi/buffer.c	Tests	planned	-	-
+Modules/_testcapi/bytes.c	Tests	planned	-	-
+Modules/_testcapi/clinic/exceptions.c.h	Argument Clinic	planned	-	-
+Modules/_testcapi/clinic/file.c.h	Argument Clinic	planned	-	-
+Modules/_testcapi/clinic/float.c.h	Argument Clinic	planned	-	-
+Modules/_testcapi/clinic/long.c.h	Argument Clinic	planned	-	-
+Modules/_testcapi/clinic/vectorcall.c.h	Argument Clinic	planned	-	-
+Modules/_testcapi/clinic/watchers.c.h	Argument Clinic	planned	-	-
+Modules/_testcapi/code.c	Tests	planned	-	-
+Modules/_testcapi/codec.c	Tests	planned	-	-
+Modules/_testcapi/complex.c	Tests	planned	-	-
+Modules/_testcapi/config.c	Tests	planned	-	-
+Modules/_testcapi/datetime.c	Tests	planned	-	-
+Modules/_testcapi/dict.c	Tests	planned	-	-
+Modules/_testcapi/docstring.c	Tests	planned	-	-
+Modules/_testcapi/exceptions.c	Tests	planned	-	-
+Modules/_testcapi/file.c	Tests	planned	-	-
+Modules/_testcapi/float.c	Tests	planned	-	-
+Modules/_testcapi/fpcast.c	Tests	planned	-	-
+Modules/_testcapi/frame.c	Tests	planned	-	-
+Modules/_testcapi/function.c	Tests	planned	-	-
+Modules/_testcapi/gc.c	Tests	planned	-	-
+Modules/_testcapi/getargs.c	Tests	planned	-	-
+Modules/_testcapi/hash.c	Tests	planned	-	-
+Modules/_testcapi/heaptype.c	Tests	planned	-	-
+Modules/_testcapi/immortal.c	Tests	planned	-	-
+Modules/_testcapi/import.c	Tests	planned	-	-
+Modules/_testcapi/list.c	Tests	planned	-	-
+Modules/_testcapi/long.c	Tests	planned	-	-
+Modules/_testcapi/marshal.c	Tests	planned	-	-
+Modules/_testcapi/mem.c	Tests	planned	-	-
+Modules/_testcapi/modsupport.c	Tests	planned	-	-
+Modules/_testcapi/module.c	Tests	planned	-	-
+Modules/_testcapi/monitoring.c	Tests	planned	-	-
+Modules/_testcapi/numbers.c	Tests	planned	-	-
+Modules/_testcapi/object.c	Tests	planned	-	-
+Modules/_testcapi/parts.h	Tests	planned	-	-
+Modules/_testcapi/pyatomic.c	Tests	planned	-	-
+Modules/_testcapi/run.c	Tests	planned	-	-
+Modules/_testcapi/set.c	Tests	planned	-	-
+Modules/_testcapi/structmember.c	Tests	planned	-	-
+Modules/_testcapi/time.c	Tests	planned	-	-
+Modules/_testcapi/tuple.c	Tests	planned	-	-
+Modules/_testcapi/type.c	Tests	planned	-	-
+Modules/_testcapi/unicode.c	Tests	planned	-	-
+Modules/_testcapi/util.h	Tests	planned	-	-
+Modules/_testcapi/vectorcall.c	Tests	planned	-	-
+Modules/_testcapi/watchers.c	Tests	planned	-	-
+Modules/_testcapi/weakref.c	Tests	planned	-	-
+Modules/_testcapimodule.c	Tests	planned	-	-
+Modules/_testclinic.c	Tests	planned	-	-
+Modules/_testclinic_limited.c	Tests	planned	-	-
+Modules/_testconsole.c	Tests	planned	-	-
+Modules/_testimportmultiple.c	Tests	planned	-	-
+Modules/_testinternalcapi.c	Tests	planned	-	-
+Modules/_testinternalcapi/clinic/test_lock.c.h	Argument Clinic	planned	-	-
+Modules/_testinternalcapi/complex.c	Tests	planned	-	-
+Modules/_testinternalcapi/interpreter.c	Tests	planned	-	-
+Modules/_testinternalcapi/parts.h	Tests	planned	-	-
+Modules/_testinternalcapi/pytime.c	Tests	planned	-	-
+Modules/_testinternalcapi/set.c	Tests	planned	-	-
+Modules/_testinternalcapi/test_cases.c.h	Generator review	planned	-	-
+Modules/_testinternalcapi/test_critical_sections.c	Tests	planned	-	-
+Modules/_testinternalcapi/test_lock.c	Tests	planned	-	-
+Modules/_testinternalcapi/test_targets.h	Tests	planned	-	-
+Modules/_testinternalcapi/testbytecodes.c	Tests	planned	-	-
+Modules/_testinternalcapi/tokenizer.c	Tests	planned	-	-
+Modules/_testinternalcapi/tuple.c	Tests	planned	-	-
+Modules/_testinternalcapi/typecache.c	Tests	planned	-	-
+Modules/_testlimitedcapi.c	Tests	planned	-	-
+Modules/_testlimitedcapi/abstract.c	Tests	planned	-	-
+Modules/_testlimitedcapi/buffer.c	Tests	planned	-	-
+Modules/_testlimitedcapi/build.c	Tests	planned	-	-
+Modules/_testlimitedcapi/bytearray.c	Tests	planned	-	-
+Modules/_testlimitedcapi/bytes.c	Tests	planned	-	-
+Modules/_testlimitedcapi/capsule.c	Tests	planned	-	-
+Modules/_testlimitedcapi/clinic/file.c.h	Argument Clinic	planned	-	-
+Modules/_testlimitedcapi/clinic/heaptype_relative.c.h	Argument Clinic	planned	-	-
+Modules/_testlimitedcapi/clinic/long.c.h	Argument Clinic	planned	-	-
+Modules/_testlimitedcapi/clinic/vectorcall_limited.c.h	Argument Clinic	planned	-	-
+Modules/_testlimitedcapi/clinic/version.c.h	Argument Clinic	planned	-	-
+Modules/_testlimitedcapi/codec.c	Tests	planned	-	-
+Modules/_testlimitedcapi/complex.c	Tests	planned	-	-
+Modules/_testlimitedcapi/dict.c	Tests	planned	-	-
+Modules/_testlimitedcapi/eval.c	Tests	planned	-	-
+Modules/_testlimitedcapi/file.c	Tests	planned	-	-
+Modules/_testlimitedcapi/float.c	Tests	planned	-	-
+Modules/_testlimitedcapi/hash.c	Tests	planned	-	-
+Modules/_testlimitedcapi/heaptype_relative.c	Tests	planned	-	-
+Modules/_testlimitedcapi/import.c	Tests	planned	-	-
+Modules/_testlimitedcapi/list.c	Tests	planned	-	-
+Modules/_testlimitedcapi/long.c	Tests	planned	-	-
+Modules/_testlimitedcapi/object.c	Tests	planned	-	-
+Modules/_testlimitedcapi/parts.h	Tests	planned	-	-
+Modules/_testlimitedcapi/pyos.c	Tests	planned	-	-
+Modules/_testlimitedcapi/run.c	Tests	planned	-	-
+Modules/_testlimitedcapi/set.c	Tests	planned	-	-
+Modules/_testlimitedcapi/slice.c	Tests	planned	-	-
+Modules/_testlimitedcapi/slots.c	Tests	planned	-	-
+Modules/_testlimitedcapi/sys.c	Tests	planned	-	-
+Modules/_testlimitedcapi/testcapi_long.h	Tests	planned	-	-
+Modules/_testlimitedcapi/threadstate.c	Tests	planned	-	-
+Modules/_testlimitedcapi/tuple.c	Tests	planned	-	-
+Modules/_testlimitedcapi/type.c	Tests	planned	-	-
+Modules/_testlimitedcapi/unicode.c	Tests	planned	-	-
+Modules/_testlimitedcapi/util.h	Tests	planned	-	-
+Modules/_testlimitedcapi/vectorcall_limited.c	Tests	planned	-	-
+Modules/_testlimitedcapi/version.c	Tests	planned	-	-
+Modules/_testlimitedcapi/weakref.c	Tests	planned	-	-
+Modules/_testmultiphase.c	Tests	planned	-	-
+Modules/_testsinglephase.c	Tests	planned	-	-
+Modules/_threadmodule.c	Modules	planned	-	-
+Modules/_tkinter.c	Modules	planned	-	-
+Modules/_tracemalloc.c	Modules	planned	-	-
+Modules/_typesmodule.c	Modules	planned	-	-
+Modules/_typingmodule.c	Modules	planned	-	-
+Modules/_uuidmodule.c	Modules	planned	-	-
+Modules/_weakref.c	Modules	planned	-	-
+Modules/_winapi.c	Modules	planned	-	-
+Modules/_xxtestfuzz/_xxtestfuzz.c	Modules	planned	-	-
+Modules/_xxtestfuzz/fuzzer.c	Modules	planned	-	-
+Modules/_zoneinfo.c	Modules	planned	-	-
+Modules/_zstd/_zstdmodule.c	Modules	planned	-	-
+Modules/_zstd/_zstdmodule.h	Modules	planned	-	-
+Modules/_zstd/buffer.h	Modules	planned	-	-
+Modules/_zstd/clinic/_zstdmodule.c.h	Argument Clinic	planned	-	-
+Modules/_zstd/clinic/compressor.c.h	Argument Clinic	planned	-	-
+Modules/_zstd/clinic/decompressor.c.h	Argument Clinic	planned	-	-
+Modules/_zstd/clinic/zstddict.c.h	Argument Clinic	planned	-	-
+Modules/_zstd/compressor.c	Modules	planned	-	-
+Modules/_zstd/decompressor.c	Modules	planned	-	-
+Modules/_zstd/zstddict.c	Modules	planned	-	-
+Modules/_zstd/zstddict.h	Modules	planned	-	-
+Modules/addrinfo.h	Modules	planned	-	-
+Modules/arraymodule.c	Modules	planned	-	-
+Modules/atexitmodule.c	Modules	planned	-	-
+Modules/binascii.c	Modules	planned	-	-
+Modules/blake2module.c	Modules	planned	-	-
+Modules/cjkcodecs/_codecs_cn.c	Modules	planned	-	-
+Modules/cjkcodecs/_codecs_hk.c	Modules	planned	-	-
+Modules/cjkcodecs/_codecs_iso2022.c	Modules	planned	-	-
+Modules/cjkcodecs/_codecs_jp.c	Modules	planned	-	-
+Modules/cjkcodecs/_codecs_kr.c	Modules	planned	-	-
+Modules/cjkcodecs/_codecs_tw.c	Modules	planned	-	-
+Modules/cjkcodecs/alg_jisx0201.h	Modules	planned	-	-
+Modules/cjkcodecs/cjkcodecs.h	Modules	planned	-	-
+Modules/cjkcodecs/clinic/multibytecodec.c.h	Argument Clinic	planned	-	-
+Modules/cjkcodecs/emu_jisx0213_2000.h	Modules	planned	-	-
+Modules/cjkcodecs/mappings_cn.h	Modules	planned	-	-
+Modules/cjkcodecs/mappings_hk.h	Modules	planned	-	-
+Modules/cjkcodecs/mappings_jisx0213_pair.h	Modules	planned	-	-
+Modules/cjkcodecs/mappings_jp.h	Modules	planned	-	-
+Modules/cjkcodecs/mappings_kr.h	Modules	planned	-	-
+Modules/cjkcodecs/mappings_tw.h	Modules	planned	-	-
+Modules/cjkcodecs/multibytecodec.c	Modules	planned	-	-
+Modules/cjkcodecs/multibytecodec.h	Modules	planned	-	-
+Modules/clinic/_abc.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_asynciomodule.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_bisectmodule.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_bz2module.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_codecsmodule.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_collectionsmodule.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_csv.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_curses_panel.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_cursesmodule.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_datetimemodule.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_dbmmodule.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_elementtree.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_functoolsmodule.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_gdbmmodule.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_hashopenssl.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_heapqmodule.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_interpqueuesmodule.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_interpretersmodule.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_json.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_localemodule.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_lsprof.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_lzmamodule.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_opcode.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_operator.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_pickle.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_posixsubprocess.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_queuemodule.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_randommodule.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_remote_debugging_module.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_ssl.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_statisticsmodule.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_struct.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_suggestions.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_sysconfig.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_testclinic.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_testclinic_depr.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_testclinic_kwds.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_testclinic_limited.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_testconsole.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_testinternalcapi.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_testmultiphase.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_threadmodule.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_tkinter.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_tracemalloc.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_typingmodule.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_uuidmodule.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_weakref.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_winapi.c.h	Argument Clinic	planned	-	-
+Modules/clinic/_wmimodule.cpp.h	Argument Clinic	planned	-	-
+Modules/clinic/_zoneinfo.c.h	Argument Clinic	planned	-	-
+Modules/clinic/arraymodule.c.h	Argument Clinic	planned	-	-
+Modules/clinic/atexitmodule.c.h	Argument Clinic	planned	-	-
+Modules/clinic/binascii.c.h	Argument Clinic	planned	-	-
+Modules/clinic/blake2module.c.h	Argument Clinic	planned	-	-
+Modules/clinic/cmathmodule.c.h	Argument Clinic	planned	-	-
+Modules/clinic/faulthandler.c.h	Argument Clinic	planned	-	-
+Modules/clinic/fcntlmodule.c.h	Argument Clinic	planned	-	-
+Modules/clinic/gcmodule.c.h	Argument Clinic	planned	-	-
+Modules/clinic/getpath.c.h	Argument Clinic	planned	-	-
+Modules/clinic/grpmodule.c.h	Argument Clinic	planned	-	-
+Modules/clinic/hmacmodule.c.h	Argument Clinic	planned	-	-
+Modules/clinic/itertoolsmodule.c.h	Argument Clinic	planned	-	-
+Modules/clinic/mathintegermodule.c.h	Argument Clinic	planned	-	-
+Modules/clinic/mathmodule.c.h	Argument Clinic	planned	-	-
+Modules/clinic/md5module.c.h	Argument Clinic	planned	-	-
+Modules/clinic/mmapmodule.c.h	Argument Clinic	planned	-	-
+Modules/clinic/msvcrtmodule.c.h	Argument Clinic	planned	-	-
+Modules/clinic/overlapped.c.h	Argument Clinic	planned	-	-
+Modules/clinic/posixmodule.c.h	Argument Clinic	planned	-	-
+Modules/clinic/pwdmodule.c.h	Argument Clinic	planned	-	-
+Modules/clinic/pyexpat.c.h	Argument Clinic	planned	-	-
+Modules/clinic/readline.c.h	Argument Clinic	planned	-	-
+Modules/clinic/resource.c.h	Argument Clinic	planned	-	-
+Modules/clinic/selectmodule.c.h	Argument Clinic	planned	-	-
+Modules/clinic/sha1module.c.h	Argument Clinic	planned	-	-
+Modules/clinic/sha2module.c.h	Argument Clinic	planned	-	-
+Modules/clinic/sha3module.c.h	Argument Clinic	planned	-	-
+Modules/clinic/signalmodule.c.h	Argument Clinic	planned	-	-
+Modules/clinic/socketmodule.c.h	Argument Clinic	planned	-	-
+Modules/clinic/symtablemodule.c.h	Argument Clinic	planned	-	-
+Modules/clinic/syslogmodule.c.h	Argument Clinic	planned	-	-
+Modules/clinic/termios.c.h	Argument Clinic	planned	-	-
+Modules/clinic/timemodule.c.h	Argument Clinic	planned	-	-
+Modules/clinic/unicodedata.c.h	Argument Clinic	planned	-	-
+Modules/clinic/winreg.c.h	Argument Clinic	planned	-	-
+Modules/clinic/winsound.c.h	Argument Clinic	planned	-	-
+Modules/clinic/zlibmodule.c.h	Argument Clinic	planned	-	-
+Modules/cmathmodule.c	Modules	planned	-	-
+Modules/errnomodule.c	Modules	planned	-	-
+Modules/expat/ascii.h	Bundled	planned	-	-
+Modules/expat/asciitab.h	Bundled	planned	-	-
+Modules/expat/entities.h	Bundled	planned	-	-
+Modules/expat/expat.h	Bundled	planned	-	-
+Modules/expat/expat_config.h	Bundled	planned	-	-
+Modules/expat/expat_external.h	Bundled	planned	-	-
+Modules/expat/fallthrough.h	Bundled	planned	-	-
+Modules/expat/hash_table.h	Bundled	planned	-	-
+Modules/expat/iasciitab.h	Bundled	planned	-	-
+Modules/expat/internal.h	Bundled	planned	-	-
+Modules/expat/latin1tab.h	Bundled	planned	-	-
+Modules/expat/memory_sanitizer.h	Bundled	planned	-	-
+Modules/expat/nametab.h	Bundled	planned	-	-
+Modules/expat/pyexpatns.h	Bundled	planned	-	-
+Modules/expat/siphash.h	Bundled	planned	-	-
+Modules/expat/utf8tab.h	Bundled	planned	-	-
+Modules/expat/winconfig.h	Bundled	planned	-	-
+Modules/expat/xcs.c	Bundled	planned	-	-
+Modules/expat/xcs.h	Bundled	planned	-	-
+Modules/expat/xmlparse.c	Bundled	planned	-	-
+Modules/expat/xmlrole.c	Bundled	planned	-	-
+Modules/expat/xmlrole.h	Bundled	planned	-	-
+Modules/expat/xmltok.c	Bundled	planned	-	-
+Modules/expat/xmltok.h	Bundled	planned	-	-
+Modules/expat/xmltok_impl.c	Bundled	planned	-	-
+Modules/expat/xmltok_impl.h	Bundled	planned	-	-
+Modules/expat/xmltok_ns.c	Bundled	planned	-	-
+Modules/faulthandler.c	Modules	planned	-	-
+Modules/fcntlmodule.c	Modules	planned	-	-
+Modules/gcmodule.c	Modules	planned	-	-
+Modules/getaddrinfo.c	Modules	planned	-	-
+Modules/getbuildinfo.c	Modules	planned	-	-
+Modules/getnameinfo.c	Modules	planned	-	-
+Modules/getpath.c	Modules	planned	-	-
+Modules/getpath_noop.c	Modules	planned	-	-
+Modules/grpmodule.c	Modules	planned	-	-
+Modules/hashlib.h	Modules	planned	-	-
+Modules/hmacmodule.c	Modules	planned	-	-
+Modules/itertoolsmodule.c	Modules	planned	-	-
+Modules/main.c	Modules	planned	-	-
+Modules/mathintegermodule.c	Modules	planned	-	-
+Modules/mathmodule.c	Modules	planned	-	-
+Modules/md5module.c	Modules	planned	-	-
+Modules/mmapmodule.c	Modules	planned	-	-
+Modules/msvcrtmodule.c	Modules	planned	-	-
+Modules/overlapped.c	Modules	planned	-	-
+Modules/posixmodule.c	Modules	planned	-	-
+Modules/posixmodule.h	Modules	planned	-	-
+Modules/pwdmodule.c	Modules	planned	-	-
+Modules/pyexpat.c	Modules	planned	-	-
+Modules/readline.c	Modules	planned	-	-
+Modules/resource.c	Modules	planned	-	-
+Modules/rotatingtree.c	Modules	planned	-	-
+Modules/rotatingtree.h	Modules	planned	-	-
+Modules/selectmodule.c	Modules	planned	-	-
+Modules/sha1module.c	Modules	planned	-	-
+Modules/sha2module.c	Modules	planned	-	-
+Modules/sha3module.c	Modules	planned	-	-
+Modules/signalmodule.c	Modules	planned	-	-
+Modules/socketmodule.c	Modules	planned	-	-
+Modules/socketmodule.h	Modules	planned	-	-
+Modules/symtablemodule.c	Modules	planned	-	-
+Modules/syslogmodule.c	Modules	planned	-	-
+Modules/termios.c	Modules	planned	-	-
+Modules/timemodule.c	Modules	planned	-	-
+Modules/tkappinit.c	Modules	planned	-	-
+Modules/tkinter.h	Modules	planned	-	-
+Modules/unicodedata.c	Modules	planned	-	-
+Modules/unicodedata_db.h	Modules	planned	-	-
+Modules/unicodename_db.h	Modules	planned	-	-
+Modules/winreg.c	Modules	planned	-	-
+Modules/winreparse.h	Modules	planned	-	-
+Modules/winsound.c	Modules	planned	-	-
+Modules/xxlimited.c	Modules	planned	-	-
+Modules/xxlimited_35.c	Modules	planned	-	-
+Modules/xxlimited_3_13.c	Modules	planned	-	-
+Modules/xxmodule.c	Modules	planned	-	-
+Modules/xxsubtype.c	Modules	planned	-	-
+Modules/zlibmodule.c	Modules	planned	-	-
+Objects/abstract.c	Objects and memory	planned	-	-
+Objects/boolobject.c	Objects and memory	planned	-	-
+Objects/bytearrayobject.c	Objects and memory	planned	-	-
+Objects/bytes_methods.c	Objects and memory	planned	-	-
+Objects/bytesobject.c	Objects and memory	planned	-	-
+Objects/call.c	Objects and memory	planned	-	-
+Objects/capsule.c	Objects and memory	planned	-	-
+Objects/cellobject.c	Objects and memory	planned	-	-
+Objects/classobject.c	Objects and memory	planned	-	-
+Objects/clinic/boolobject.c.h	Argument Clinic	planned	-	-
+Objects/clinic/bytearrayobject.c.h	Argument Clinic	planned	-	-
+Objects/clinic/bytesobject.c.h	Argument Clinic	planned	-	-
+Objects/clinic/cellobject.c.h	Argument Clinic	planned	-	-
+Objects/clinic/classobject.c.h	Argument Clinic	planned	-	-
+Objects/clinic/codeobject.c.h	Argument Clinic	planned	-	-
+Objects/clinic/complexobject.c.h	Argument Clinic	planned	-	-
+Objects/clinic/descrobject.c.h	Argument Clinic	planned	-	-
+Objects/clinic/dictobject.c.h	Argument Clinic	planned	-	-
+Objects/clinic/enumobject.c.h	Argument Clinic	planned	-	-
+Objects/clinic/exceptions.c.h	Argument Clinic	planned	-	-
+Objects/clinic/fileobject.c.h	Argument Clinic	planned	-	-
+Objects/clinic/floatobject.c.h	Argument Clinic	planned	-	-
+Objects/clinic/frameobject.c.h	Argument Clinic	planned	-	-
+Objects/clinic/funcobject.c.h	Argument Clinic	planned	-	-
+Objects/clinic/interpolationobject.c.h	Argument Clinic	planned	-	-
+Objects/clinic/listobject.c.h	Argument Clinic	planned	-	-
+Objects/clinic/longobject.c.h	Argument Clinic	planned	-	-
+Objects/clinic/memoryobject.c.h	Argument Clinic	planned	-	-
+Objects/clinic/moduleobject.c.h	Argument Clinic	planned	-	-
+Objects/clinic/namespaceobject.c.h	Argument Clinic	planned	-	-
+Objects/clinic/odictobject.c.h	Argument Clinic	planned	-	-
+Objects/clinic/picklebufobject.c.h	Argument Clinic	planned	-	-
+Objects/clinic/rangeobject.c.h	Argument Clinic	planned	-	-
+Objects/clinic/sentinelobject.c.h	Argument Clinic	planned	-	-
+Objects/clinic/setobject.c.h	Argument Clinic	planned	-	-
+Objects/clinic/sliceobject.c.h	Argument Clinic	planned	-	-
+Objects/clinic/structseq.c.h	Argument Clinic	planned	-	-
+Objects/clinic/templateobject.c.h	Argument Clinic	planned	-	-
+Objects/clinic/tupleobject.c.h	Argument Clinic	planned	-	-
+Objects/clinic/typeobject.c.h	Argument Clinic	planned	-	-
+Objects/clinic/typevarobject.c.h	Argument Clinic	planned	-	-
+Objects/clinic/unicodeobject.c.h	Argument Clinic	planned	-	-
+Objects/clinic/weakrefobject.c.h	Argument Clinic	planned	-	-
+Objects/codeobject.c	Objects and memory	planned	-	-
+Objects/complexobject.c	Objects and memory	planned	-	-
+Objects/descrobject.c	Objects and memory	planned	-	-
+Objects/dictobject.c	Objects and memory	planned	-	-
+Objects/enumobject.c	Objects and memory	planned	-	-
+Objects/exceptions.c	Objects and memory	planned	-	-
+Objects/fileobject.c	Objects and memory	planned	-	-
+Objects/floatobject.c	Objects and memory	planned	-	-
+Objects/frameobject.c	Objects and memory	planned	-	-
+Objects/funcobject.c	Objects and memory	planned	-	-
+Objects/genericaliasobject.c	Objects and memory	planned	-	-
+Objects/genobject.c	Objects and memory	planned	-	-
+Objects/interpolationobject.c	Objects and memory	planned	-	-
+Objects/iterobject.c	Objects and memory	planned	-	-
+Objects/lazyimportobject.c	Objects and memory	planned	-	-
+Objects/listobject.c	Objects and memory	planned	-	-
+Objects/longobject.c	Objects and memory	planned	-	-
+Objects/memoryobject.c	Objects and memory	planned	-	-
+Objects/methodobject.c	Objects and memory	planned	-	-
+Objects/mimalloc/alloc-aligned.c	Bundled	planned	-	-
+Objects/mimalloc/alloc-override.c	Bundled	planned	-	-
+Objects/mimalloc/alloc-posix.c	Bundled	planned	-	-
+Objects/mimalloc/alloc.c	Bundled	planned	-	-
+Objects/mimalloc/arena-abandon.c	Bundled	planned	-	-
+Objects/mimalloc/arena.c	Bundled	planned	-	-
+Objects/mimalloc/bitmap.c	Bundled	planned	-	-
+Objects/mimalloc/bitmap.h	Bundled	planned	-	-
+Objects/mimalloc/free.c	Bundled	planned	-	-
+Objects/mimalloc/heap.c	Bundled	planned	-	-
+Objects/mimalloc/init.c	Bundled	planned	-	-
+Objects/mimalloc/libc.c	Bundled	planned	-	-
+Objects/mimalloc/options.c	Bundled	planned	-	-
+Objects/mimalloc/os.c	Bundled	planned	-	-
+Objects/mimalloc/page-queue.c	Bundled	planned	-	-
+Objects/mimalloc/page.c	Bundled	planned	-	-
+Objects/mimalloc/prim/emscripten/prim.c	Bundled	planned	-	-
+Objects/mimalloc/prim/osx/alloc-override-zone.c	Bundled	planned	-	-
+Objects/mimalloc/prim/osx/prim.c	Bundled	planned	-	-
+Objects/mimalloc/prim/prim.c	Bundled	planned	-	-
+Objects/mimalloc/prim/unix/prim.c	Bundled	planned	-	-
+Objects/mimalloc/prim/wasi/prim.c	Bundled	planned	-	-
+Objects/mimalloc/prim/windows/etw.h	Bundled	planned	-	-
+Objects/mimalloc/prim/windows/prim.c	Bundled	planned	-	-
+Objects/mimalloc/random.c	Bundled	planned	-	-
+Objects/mimalloc/segment-map.c	Bundled	planned	-	-
+Objects/mimalloc/segment.c	Bundled	planned	-	-
+Objects/mimalloc/static.c	Bundled	planned	-	-
+Objects/mimalloc/stats.c	Bundled	planned	-	-
+Objects/moduleobject.c	Objects and memory	planned	-	-
+Objects/namespaceobject.c	Objects and memory	planned	-	-
+Objects/object.c	Objects and memory	planned	-	-
+Objects/obmalloc.c	Objects and memory	planned	-	-
+Objects/odictobject.c	Objects and memory	planned	-	-
+Objects/picklebufobject.c	Objects and memory	planned	-	-
+Objects/rangeobject.c	Objects and memory	planned	-	-
+Objects/sentinelobject.c	Objects and memory	planned	-	-
+Objects/setobject.c	Objects and memory	planned	-	-
+Objects/sliceobject.c	Objects and memory	planned	-	-
+Objects/stringlib/asciilib.h	Objects and memory	planned	-	-
+Objects/stringlib/clinic/transmogrify.h.h	Argument Clinic	planned	-	-
+Objects/stringlib/codecs.h	Objects and memory	planned	-	-
+Objects/stringlib/count.h	Objects and memory	planned	-	-
+Objects/stringlib/ctype.h	Objects and memory	planned	-	-
+Objects/stringlib/eq.h	Objects and memory	planned	-	-
+Objects/stringlib/fastsearch.h	Pilot (one-byte count only)	planned	-	-
+Objects/stringlib/find.h	Objects and memory	planned	-	-
+Objects/stringlib/find_max_char.h	Objects and memory	planned	-	-
+Objects/stringlib/join.h	Objects and memory	planned	-	-
+Objects/stringlib/partition.h	Objects and memory	planned	-	-
+Objects/stringlib/replace.h	Objects and memory	planned	-	-
+Objects/stringlib/repr.h	Objects and memory	planned	-	-
+Objects/stringlib/split.h	Objects and memory	planned	-	-
+Objects/stringlib/stringdefs.h	Objects and memory	planned	-	-
+Objects/stringlib/transmogrify.h	Objects and memory	planned	-	-
+Objects/stringlib/ucs1lib.h	Objects and memory	planned	-	-
+Objects/stringlib/ucs2lib.h	Objects and memory	planned	-	-
+Objects/stringlib/ucs4lib.h	Objects and memory	planned	-	-
+Objects/stringlib/undef.h	Objects and memory	planned	-	-
+Objects/stringlib/unicode_format.h	Objects and memory	planned	-	-
+Objects/structseq.c	Objects and memory	planned	-	-
+Objects/templateobject.c	Objects and memory	planned	-	-
+Objects/tupleobject.c	Objects and memory	planned	-	-
+Objects/typeobject.c	Objects and memory	planned	-	-
+Objects/typevarobject.c	Objects and memory	planned	-	-
+Objects/unicode_format.c	Objects and memory	planned	-	-
+Objects/unicode_formatter.c	Objects and memory	planned	-	-
+Objects/unicode_writer.c	Objects and memory	planned	-	-
+Objects/unicodectype.c	Objects and memory	planned	-	-
+Objects/unicodeobject.c	Objects and memory	planned	-	-
+Objects/unicodetype_db.h	Objects and memory	planned	-	-
+Objects/unionobject.c	Objects and memory	planned	-	-
+Objects/weakrefobject.c	Objects and memory	planned	-	-
+Parser/action_helpers.c	Front end	planned	-	-
+Parser/lexer/layout.c	Front end	planned	-	-
+Parser/lexer/lexer.c	Front end	planned	-	-
+Parser/lexer/lexer_internal.h	Front end	planned	-	-
+Parser/lexer/number.c	Front end	planned	-	-
+Parser/lexer/state.c	Front end	planned	-	-
+Parser/lexer/state.h	Front end	planned	-	-
+Parser/lexer/string.c	Front end	planned	-	-
+Parser/myreadline.c	Front end	planned	-	-
+Parser/parser.c	Generator review	planned	-	-
+Parser/parser_invalid.c	Generator review	planned	-	-
+Parser/peg_api.c	Front end	planned	-	-
+Parser/pegen.c	Front end	planned	-	-
+Parser/pegen.h	Front end	planned	-	-
+Parser/pegen_errors.c	Front end	planned	-	-
+Parser/string_parser.c	Front end	planned	-	-
+Parser/string_parser.h	Front end	planned	-	-
+Parser/token.c	Front end	planned	-	-
+Parser/tokenizer/api.c	Front end	planned	-	-
+Parser/tokenizer/decoder.c	Front end	planned	-	-
+Parser/tokenizer/helpers.c	Front end	planned	-	-
+Parser/tokenizer/helpers.h	Front end	planned	-	-
+Parser/tokenizer/reader.c	Front end	planned	-	-
+Parser/tokenizer/reader.h	Front end	planned	-	-
+Parser/tokenizer/reader_internal.h	Front end	planned	-	-
+Parser/tokenizer/source.c	Front end	planned	-	-
+Parser/tokenizer/source.h	Front end	planned	-	-
+Parser/tokenizer/tokenizer.h	Front end	planned	-	-
+Parser/tokenizer/types.h	Front end	planned	-	-
+Platforms/Android/testbed/app/src/main/c/main_activity.c	Platform support	planned	-	-
+Platforms/Apple/iOS/Resources/pyconfig.h	Platform support	planned	-	-
+Platforms/Apple/testbed/iOSTestbed/AppDelegate.h	Platform support	planned	-	-
+Platforms/Apple/testbed/iOSTestbed/SceneDelegate.h	Platform support	planned	-	-
+Platforms/Apple/testbed/tvOSTestbed/AppDelegate.h	Platform support	planned	-	-
+Platforms/Apple/testbed/tvOSTestbed/SceneDelegate.h	Platform support	planned	-	-
+Platforms/Apple/testbed/visionOSTestbed/AppDelegate.h	Platform support	planned	-	-
+Platforms/Apple/testbed/visionOSTestbed/SceneDelegate.h	Platform support	planned	-	-
+Platforms/Apple/testbed/watchOSTestbed/AppDelegate.h	Platform support	planned	-	-
+Platforms/Apple/tvOS/Resources/pyconfig.h	Platform support	planned	-	-
+Platforms/Apple/visionOS/Resources/pyconfig.h	Platform support	planned	-	-
+Platforms/Apple/watchOS/Resources/pyconfig.h	Platform support	planned	-	-
+Platforms/Windows/WinMain.c	Platform support	planned	-	-
+Platforms/Windows/config.c	Platform support	planned	-	-
+Platforms/Windows/config_minimal.c	Platform support	planned	-	-
+Platforms/Windows/dl_nt.c	Platform support	planned	-	-
+Platforms/Windows/errmap.h	Platform support	planned	-	-
+Platforms/Windows/frozen_dllmain.c	Platform support	planned	-	-
+Platforms/Windows/invalid_parameter_handler.c	Platform support	planned	-	-
+Platforms/Windows/pyconfig.h	Platform support	planned	-	-
+Platforms/Windows/python3dll.c	Platform support	planned	-	-
+Platforms/Windows/python_ver_rc.h	Platform support	planned	-	-
+Platforms/Windows/venvlauncher.c	Platform support	planned	-	-
+Platforms/Windows/zbuild.h	Platform support	planned	-	-
+Platforms/Windows/zconf-ng.h	Platform support	planned	-	-
+Platforms/Windows/zconf.h	Platform support	planned	-	-
+Platforms/emscripten/web_embed_test/main.c	Platform support	planned	-	-
+Programs/_bootstrap_python.c	Programs	planned	-	-
+Programs/_freeze_module.c	Programs	planned	-	-
+Programs/_testembed.c	Tests	planned	-	-
+Programs/emscripten_beforemain.c	Programs	planned	-	-
+Programs/python.c	Programs	planned	-	-
+Programs/test_frozenmain.h	Programs	planned	-	-
+Python/Python-ast.c	Generator review	planned	-	-
+Python/Python-tokenize.c	Runtime and compiler	planned	-	-
+Python/_contextvars.c	Runtime and compiler	planned	-	-
+Python/_strptime.c	Runtime and compiler	planned	-	-
+Python/_warnings.c	Runtime and compiler	planned	-	-
+Python/asdl.c	Runtime and compiler	planned	-	-
+Python/assemble.c	Runtime and compiler	planned	-	-
+Python/ast.c	Runtime and compiler	planned	-	-
+Python/ast_preprocess.c	Runtime and compiler	planned	-	-
+Python/ast_unparse.c	Runtime and compiler	planned	-	-
+Python/bltinmodule.c	Runtime and compiler	planned	-	-
+Python/bootstrap_hash.c	Runtime and compiler	planned	-	-
+Python/brc.c	Runtime and compiler	planned	-	-
+Python/bytecodes.c	Generator review	planned	-	-
+Python/ceval.c	Runtime and compiler	planned	-	-
+Python/ceval.h	Runtime and compiler	planned	-	-
+Python/ceval_gil.c	Runtime and compiler	planned	-	-
+Python/ceval_macros.h	Runtime and compiler	planned	-	-
+Python/clinic/Python-tokenize.c.h	Argument Clinic	planned	-	-
+Python/clinic/_contextvars.c.h	Argument Clinic	planned	-	-
+Python/clinic/_warnings.c.h	Argument Clinic	planned	-	-
+Python/clinic/bltinmodule.c.h	Argument Clinic	planned	-	-
+Python/clinic/context.c.h	Argument Clinic	planned	-	-
+Python/clinic/hamt.c.h	Argument Clinic	planned	-	-
+Python/clinic/import.c.h	Argument Clinic	planned	-	-
+Python/clinic/instruction_sequence.c.h	Argument Clinic	planned	-	-
+Python/clinic/instrumentation.c.h	Argument Clinic	planned	-	-
+Python/clinic/marshal.c.h	Argument Clinic	planned	-	-
+Python/clinic/sysmodule.c.h	Argument Clinic	planned	-	-
+Python/clinic/traceback.c.h	Argument Clinic	planned	-	-
+Python/codecs.c	Runtime and compiler	planned	-	-
+Python/codegen.c	Runtime and compiler	planned	-	-
+Python/compile.c	Runtime and compiler	planned	-	-
+Python/condvar.h	Runtime and compiler	planned	-	-
+Python/config_common.h	Runtime and compiler	planned	-	-
+Python/context.c	Runtime and compiler	planned	-	-
+Python/critical_section.c	Runtime and compiler	planned	-	-
+Python/crossinterp.c	Runtime and compiler	planned	-	-
+Python/crossinterp_data_lookup.h	Runtime and compiler	planned	-	-
+Python/crossinterp_exceptions.h	Runtime and compiler	planned	-	-
+Python/dtoa.c	Runtime and compiler	planned	-	-
+Python/dup2.c	Runtime and compiler	planned	-	-
+Python/dynamic_annotations.c	Runtime and compiler	planned	-	-
+Python/dynload_hpux.c	Runtime and compiler	planned	-	-
+Python/dynload_shlib.c	Runtime and compiler	planned	-	-
+Python/dynload_stub.c	Runtime and compiler	planned	-	-
+Python/dynload_win.c	Runtime and compiler	planned	-	-
+Python/emscripten_signal.c	Runtime and compiler	planned	-	-
+Python/emscripten_syscalls.c	Runtime and compiler	planned	-	-
+Python/errors.c	Runtime and compiler	planned	-	-
+Python/executor_cases.c.h	Generator review	planned	-	-
+Python/fileutils.c	Runtime and compiler	planned	-	-
+Python/flowgraph.c	Runtime and compiler	planned	-	-
+Python/frame.c	Runtime and compiler	planned	-	-
+Python/frozen.c	Runtime and compiler	planned	-	-
+Python/frozenmain.c	Runtime and compiler	planned	-	-
+Python/future.c	Runtime and compiler	planned	-	-
+Python/gc.c	Runtime and compiler	planned	-	-
+Python/gc_free_threading.c	Runtime and compiler	planned	-	-
+Python/gc_gil.c	Runtime and compiler	planned	-	-
+Python/generated_cases.c.h	Generator review	planned	-	-
+Python/getargs.c	Runtime and compiler	planned	-	-
+Python/getcompiler.c	Runtime and compiler	planned	-	-
+Python/getcopyright.c	Runtime and compiler	planned	-	-
+Python/getopt.c	Runtime and compiler	planned	-	-
+Python/getplatform.c	Runtime and compiler	planned	-	-
+Python/getversion.c	Runtime and compiler	planned	-	-
+Python/hamt.c	Runtime and compiler	planned	-	-
+Python/hashtable.c	Runtime and compiler	planned	-	-
+Python/import.c	Runtime and compiler	planned	-	-
+Python/importdl.c	Runtime and compiler	planned	-	-
+Python/index_pool.c	Runtime and compiler	planned	-	-
+Python/initconfig.c	Runtime and compiler	planned	-	-
+Python/instruction_sequence.c	Runtime and compiler	planned	-	-
+Python/instrumentation.c	Runtime and compiler	planned	-	-
+Python/interpconfig.c	Runtime and compiler	planned	-	-
+Python/intrinsics.c	Runtime and compiler	planned	-	-
+Python/jit.c	Runtime and compiler	planned	-	-
+Python/jit_publish.c	Runtime and compiler	planned	-	-
+Python/jit_unwind.c	Runtime and compiler	planned	-	-
+Python/legacy_tracing.c	Runtime and compiler	planned	-	-
+Python/lock.c	Runtime and compiler	planned	-	-
+Python/marshal.c	Runtime and compiler	planned	-	-
+Python/modsupport.c	Runtime and compiler	planned	-	-
+Python/mysnprintf.c	Runtime and compiler	planned	-	-
+Python/mystrtoul.c	Runtime and compiler	planned	-	-
+Python/object_stack.c	Runtime and compiler	planned	-	-
+Python/opcode_targets.h	Runtime and compiler	planned	-	-
+Python/optimizer.c	Runtime and compiler	planned	-	-
+Python/parking_lot.c	Runtime and compiler	planned	-	-
+Python/pathconfig.c	Runtime and compiler	planned	-	-
+Python/perf_jit_trampoline.c	Runtime and compiler	planned	-	-
+Python/perf_trampoline.c	Runtime and compiler	planned	-	-
+Python/preconfig.c	Runtime and compiler	planned	-	-
+Python/pyarena.c	Runtime and compiler	planned	-	-
+Python/pyctype.c	Runtime and compiler	planned	-	-
+Python/pyfpe.c	Runtime and compiler	planned	-	-
+Python/pyhash.c	Runtime and compiler	planned	-	-
+Python/pylifecycle.c	Runtime and compiler	planned	-	-
+Python/pymath.c	Runtime and compiler	planned	-	-
+Python/pystate.c	Runtime and compiler	planned	-	-
+Python/pystats.c	Runtime and compiler	planned	-	-
+Python/pystrcmp.c	Runtime and compiler	planned	-	-
+Python/pystrhex.c	Runtime and compiler	planned	-	-
+Python/pystrtod.c	Runtime and compiler	planned	-	-
+Python/pythonrun.c	Runtime and compiler	planned	-	-
+Python/pytime.c	Runtime and compiler	planned	-	-
+Python/qsbr.c	Runtime and compiler	planned	-	-
+Python/record_functions.c.h	Generator review	planned	-	-
+Python/remote_debug.h	Runtime and compiler	planned	-	-
+Python/remote_debugging.c	Runtime and compiler	planned	-	-
+Python/slots.c	Runtime and compiler	planned	-	-
+Python/slots_generated.c	Runtime and compiler	planned	-	-
+Python/specialize.c	Runtime and compiler	planned	-	-
+Python/stackrefs.c	Runtime and compiler	planned	-	-
+Python/stdlib_module_names.h	Runtime and compiler	planned	-	-
+Python/structmember.c	Runtime and compiler	planned	-	-
+Python/suggestions.c	Runtime and compiler	planned	-	-
+Python/symtable.c	Runtime and compiler	planned	-	-
+Python/sysmodule.c	Runtime and compiler	planned	-	-
+Python/thread.c	Runtime and compiler	planned	-	-
+Python/thread_nt.h	Runtime and compiler	planned	-	-
+Python/thread_pthread.h	Runtime and compiler	planned	-	-
+Python/thread_pthread_stubs.h	Runtime and compiler	planned	-	-
+Python/traceback.c	Runtime and compiler	planned	-	-
+Python/tracemalloc.c	Runtime and compiler	planned	-	-
+Python/typecache.c	Runtime and compiler	planned	-	-
+Python/uniqueid.c	Runtime and compiler	planned	-	-
+Python/wasm_trampoline.c	Runtime and compiler	planned	-	-
+Tools/jit/jit.h	Tools	planned	-	-
+Tools/jit/shim.c	Tools	planned	-	-
+Tools/jit/template.c	Tools	planned	-	-
+Tools/peg_generator/peg_extension/peg_extension.c	Tools	planned	-	-
+Modules/config.c.in	Template or include	planned	-	-
+pyconfig.h.in	Template or include	planned	-	-
+Modules/_testcapi_feature_macros.inc	Template or include	planned	-	-

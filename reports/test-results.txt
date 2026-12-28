@@ -1,0 +1,47 @@
+Zython Phase 0 — unmodified CPython ee496ee, GCC 15.2.0, Linux x86-64
+
+$ .work/base/python -m unittest discover -s tests -v
+test_rejects_wrong_hash_seed (test_probe.ProbeTests.test_rejects_wrong_hash_seed) ... ok
+test_report (test_probe.ProbeTests.test_report) ... ok
+test_workload_results (test_probe.ProbeTests.test_workload_results) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.812s
+
+OK
+
+$ cd .work/base
+$ ./python -m test -j4 --randseed 42 test_str test_bytes test_dict test_int test_json test_compile
+== Tests result: SUCCESS ==
+
+All 6 tests OK.
+
+Total duration: 11.1 sec
+Total tests: run=1,152 skipped=24
+Total test files: run=6/6
+Result: SUCCESS
+
+$ ./python -m test -j6 --randseed 42 --timeout 300
+== Tests result: SUCCESS ==
+
+78 tests expected to be skipped (not listed)
+
+19 tests skipped:
+    test_bz2 test_dbm_gnu test_dbm_ndbm test_dbm_sqlite3
+    test_gdb.test_backtrace test_gdb.test_cfunction
+    test_gdb.test_cfunction_full test_gdb.test_jit test_gdb.test_misc
+    test_gdb.test_pretty_print test_idle test_readline test_sqlite3
+    test_tcl test_tkinter test_ttk test_ttk_textonly test_turtle
+    test_zstd
+
+9 tests skipped (resource denied):
+    test_curses test_peg_generator test_smtpnet test_socketserver
+    test_urllib2net test_urllibnet test_winsound test_xpickle
+    test_zipfile64
+
+459 tests OK.
+
+Total duration: 7 min 50 sec
+Total tests: run=51,693 skipped=3,208
+Total test files: run=556/565 skipped=97 resource_denied=9
+Result: SUCCESS
