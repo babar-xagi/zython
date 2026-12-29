@@ -1,0 +1,18 @@
+diff --git a/Objects/stringlib/fastsearch.h b/Objects/stringlib/fastsearch.h
+--- a/Objects/stringlib/fastsearch.h
++++ b/Objects/stringlib/fastsearch.h
+@@ -759,6 +759,14 @@ STRINGLIB(count_char_no_maxcount)(const STRINGLIB_CHAR *s, Py_ssize_t n,
+ /* A specialized function of count_char that does not cut off at a maximum.
+    As a result, the compiler is able to vectorize the loop. */
+ {
++#if STRINGLIB_SIZEOF_CHAR == 1
++    /* Keep short scans inline. Both char and Py_UCS1 use raw byte equality. */
++    if (n >= 32) {
++        extern size_t zython_count_u8(const unsigned char *, size_t, unsigned char);
++        return (Py_ssize_t)zython_count_u8((const unsigned char *)s,
++                                          (size_t)n, (unsigned char)p0);
++    }
++#endif
+     Py_ssize_t count = 0;
+     for (Py_ssize_t i = 0; i < n; i++) {
+         if (s[i] == p0) {

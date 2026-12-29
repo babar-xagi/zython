@@ -1,16 +1,24 @@
-# Zython
+# ⚡ Zython
 
-Zython is an incremental port of CPython's C implementation to Zig. Phase 0 measures the original interpreter. There is no Zig runtime or speedup claim yet.
+Zython moves individual CPython operations to Zig while keeping Python behavior and extension compatibility intact.
 
-- [Performance findings and raw results](reports/phase-0.md)
-- [Development workflow](AGENTS.md) and [change history](WHAT_WE_CHANGED.md)
-- [Roadmap](MIGRATION.md) and [per-file status](migration.tsv)
+**Phase 1** · The first hybrid build targets unrestricted single-character counts in one-byte strings, bytes and bytearrays on Linux x86-64. The rest of the interpreter still uses CPython.
 
-## Reproduce the baseline
+| 📚 Project guide | Contents |
+| --- | --- |
+| [Phase 1 results](reports/phase-1.md) | Timing comparisons, test parity and limitations |
+| [Phase 0 profile](reports/phase-0.md) | Why we selected this loop |
+| [Roadmap](MIGRATION.md) · [Tracker](migration.tsv) | Scope and implementation status |
+| [Workflow](AGENTS.md) · [Changes](WHAT_WE_CHANGED.md) | Development rules and evidence |
 
-Run these commands from a fresh Zython checkout on Linux with Git, GCC, make, binutils, taskset and CPython build dependencies including libffi. Use an ordinary user account. The local reference and generated files are excluded from Git. The working copy has its own Git metadata. Always prepare a new empty destination. Never reuse or overwrite another developer's directory.
+## 🔒 Prepare the C baseline
 
-For a fresh clone **without** a reference, provision it once at the pinned upstream revision. If the directory already exists, skip this block entirely.
+Use Linux x86-64 with Git, GCC, GNU make, binutils, taskset and CPython build dependencies including libffi. Run commands from the Zython root. Use fresh destinations and preserve existing directories.
+
+<details>
+<summary>Fresh checkout only · Provision the original once</summary>
+
+Skip this block if `cpython/` already exists.
 
 ```sh
 (
@@ -21,8 +29,9 @@ For a fresh clone **without** a reference, provision it once at the pinned upstr
   git -C cpython checkout --detach FETCH_HEAD
 )
 ```
+</details>
 
-From this point the original is read-only by project policy. For an existing reference, start here. If the pin or clean-tree check fails, investigate without changing the original.
+**Treat the original as read-only from here on.** Build exclusively from independent copies. Investigate mismatches without changing the reference.
 
 ```sh
 (
@@ -43,13 +52,35 @@ From this point the original is read-only by project policy. For an existing ref
 )
 ```
 
-Run from the Zython root after the build succeeds. The profiler requires glibc, executable debug information and a permitted CPU index. Change the CPU index if needed and record that change.
+## 🛠️ Build the candidate
+
+Add Zig 0.17.1 to PATH. First build the unchanged candidate to check the two C builds on your machine. Use an available CPU in place of 2 when necessary.
 
 ```sh
-.work/base/python -m unittest discover -s tests -v
-PYTHONHASHSEED=0 taskset -c 2 .work/base/python tools/probe.py --profile-seconds 3 > .work/repeat.json
-(cd .work/base && ./python -m test -j4 --randseed 42 test_str test_bytes test_dict test_int test_json test_compile)
-(cd .work/base && ./python -m test -j6 --randseed 42 --timeout 300)
+(
+  set -eu
+  test ! -e .work/candidate-src
+  test ! -e .work/candidate
+  cp -a cpython .work/candidate-src
+  mkdir .work/candidate
+  cd .work/candidate
+  ../candidate-src/configure --without-ensurepip
+  make -j6
+)
+taskset -c 2 .work/base/python tools/bench_count.py 5 > .work/control.json
+bash tools/build_count.sh zig
+.work/candidate/python -c 'print(("a" * 4096).count("a"))'
 ```
 
-Keep raw local logs under `.work/`. Review and publish only relevant results. [CPython](https://github.com/python/cpython/tree/ee496ee14194dd3a3f86047d8697ebd07f90e708) is a separate upstream project with its own license and notices.
+Run `bash tools/build_count.sh c` to reverse the patch and rebuild the C path. Run the Zig command again to restore the hybrid build. Keep all candidate build commands in this script so bootstrap and final binaries link the same objects.
+
+## 🧪 Verify and measure
+
+Follow the [full test procedure](AGENTS.md#verification) before publishing. For exploratory timings on an idle machine run the following commands separately. The Phase 0 profiler needs glibc and executable debug information.
+
+```sh
+PYTHONHASHSEED=0 taskset -c 2 .work/base/python tools/probe.py --profile-seconds 3 > .work/repeat.json
+taskset -c 2 .work/base/python tools/bench_count.py 11 > .work/paired.json
+```
+
+Keep local build trees and logs out of Git. [CPython](https://github.com/python/cpython/tree/ee496ee14194dd3a3f86047d8697ebd07f90e708) retains its own license and notices.

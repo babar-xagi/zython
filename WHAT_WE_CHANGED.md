@@ -1,10 +1,28 @@
-# What we changed
+# 📝 What we changed
 
-Read this record with [AGENTS.md](AGENTS.md) before implementation. New entries go first. Keep earlier results intact and link follow-ups. [migration.tsv](migration.tsv) is the per-file inventory.
+Read this record with [AGENTS.md](AGENTS.md) before implementing a change. Newest entries come first. The [tracker](migration.tsv) records per-file status.
 
-## Phase 0 · 2026-12-28 · Reference isolation and profiling
+## ⚡ Phase 1 · 2026-12-28 to 2026-12-29 · One-byte counts
 
-**Status:** Baseline only. No CPython source, API, ABI or executable behavior changed. All 1,159 inventory rows remain planned. There is no Zig runtime or C-versus-Zig comparison yet.
+**Scope** · One branch of `count_char_no_maxcount` in [Objects/stringlib/fastsearch.h](https://github.com/python/cpython/blob/ee496ee14194dd3a3f86047d8697ebd07f90e708/Objects/stringlib/fastsearch.h#L756-L795). The original `cpython/` reference remains unchanged.
+
+| Area | Evidence |
+| --- | --- |
+| Original | The C template compares each character and increments a machine-sized count. GCC already vectorizes the loop. |
+| Change | [Zig kernel](src/stringlib/count_u8.zig) compares 16 bytes at a time, batches lane sums and handles the tail without reading past the buffer. The 128-byte pilot slowed 64-byte scans. The [adapter](patches/count_u8.patch) now only dispatches unrestricted single-byte scans of at least 32 bytes. |
+| Integration | [Build script](tools/build_count.sh) links the same object into the bootstrap tools, library and interpreter in `.work/candidate/`. It requires Linux x86-64 and Zig 0.17.1. |
+| Correctness | Safe and fast Zig unit tests, 16,385 guard-page lengths, public API edge cases, CLI checks and dispatch tracing. No Python API, ownership or exception semantics changed. |
+| Official suites | Both runners returned SUCCESS. All 565 file outcomes and 51,693 JUnit entries matched, with 459 files passed, 97 skipped and 9 resource-denied on each build. |
+| Before → after | 1 MiB newline count medians changed from 360.58 to 38.60 µs for str and 347.33 to 36.80 µs for bytes. Paired speed ratios were 9.57× and 9.88× respectively. |
+| Limits | Local synthetic workload. Small inputs, wider Unicode, multiple-character patterns and bounded counts remain in C. See [results and short-input follow-up](reports/phase-1.md). |
+| Rollback | `bash tools/build_count.sh c` restored C and passed all project tests in a separate copy. |
+| Next | Keep the header partially ported. Profile shorter buffers and wider Unicode before extending the dispatch. |
+
+[📊 Performance report](reports/phase-1.md) · [🧪 Test summaries](reports/count-tests.txt) · [📦 Raw measurements](reports/count-pairs.json)
+
+## 🔎 Phase 0 · 2026-12-28 · Reference isolation and profiling
+
+**Historical status** · Baseline only. No CPython source, API, ABI or executable behavior changed. All 1,159 inventory rows remain planned. There is no Zig runtime or C-versus-Zig comparison yet.
 
 | Field | Record |
 | --- | --- |
@@ -21,7 +39,7 @@ Read this record with [AGENTS.md](AGENTS.md) before implementation. New entries 
 | Rollback | The baseline is independent. No runtime switch or source patch to undo. Keep the reference unchanged. |
 | Next | Establish the C-only candidate control and differential test harness. Proposed destination for the first Zig kernel is `src/stringlib/count_u8.zig`. |
 
-## Required entry for each future change
+## 📋 Required entry for each future change
 
 Copy and complete the following fields. Link a commit or PR once available. Replace every placeholder with evidence or an explicit reason the measurement does not apply.
 

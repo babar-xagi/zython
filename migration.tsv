@@ -932,7 +932,7 @@ Objects/stringlib/codecs.h	Objects and memory	planned	-	-
 Objects/stringlib/count.h	Objects and memory	planned	-	-
 Objects/stringlib/ctype.h	Objects and memory	planned	-	-
 Objects/stringlib/eq.h	Objects and memory	planned	-	-
-Objects/stringlib/fastsearch.h	Pilot (one-byte count only)	planned	-	-
+Objects/stringlib/fastsearch.h	One-byte unlimited count, n >= 32	partially ported	src/stringlib/count_u8.zig	reports/phase-1.md
 Objects/stringlib/find.h	Objects and memory	planned	-	-
 Objects/stringlib/find_max_char.h	Objects and memory	planned	-	-
 Objects/stringlib/join.h	Objects and memory	planned	-	-

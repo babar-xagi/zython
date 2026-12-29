@@ -1,0 +1,97 @@
+CPython ee496ee vs Zython 32-byte cutoff. See AGENTS.md for commands.
+Pilot: timeout in test_compileall at 300 seconds. Isolated runs and complete reruns succeeded.
+
+base-compileall
+== Tests result: SUCCESS ==
+
+1 test OK.
+
+Total duration: 38.6 sec
+Total tests: run=153 skipped=7
+Total test files: run=1/1
+Result: SUCCESS
+
+base-focus
+== Tests result: SUCCESS ==
+
+All 7 tests OK.
+
+Total duration: 15.6 sec
+Total tests: run=1,362 skipped=43
+Total test files: run=7/7
+Result: SUCCESS
+
+base
+== Tests result: SUCCESS ==
+
+78 tests expected to be skipped (not listed)
+
+19 tests skipped:
+    test_bz2 test_dbm_gnu test_dbm_ndbm test_dbm_sqlite3
+    test_gdb.test_backtrace test_gdb.test_cfunction
+    test_gdb.test_cfunction_full test_gdb.test_jit test_gdb.test_misc
+    test_gdb.test_pretty_print test_idle test_readline test_sqlite3
+    test_tcl test_tkinter test_ttk test_ttk_textonly test_turtle
+    test_zstd
+
+9 tests skipped (resource denied):
+    test_curses test_peg_generator test_smtpnet test_socketserver
+    test_urllib2net test_urllibnet test_winsound test_xpickle
+    test_zipfile64
+
+459 tests OK.
+
+Total duration: 8 min 54 sec
+Total tests: run=51,693 skipped=3,208
+Total test files: run=556/565 skipped=97 resource_denied=9
+Result: SUCCESS
+
+candidate-compileall
+== Tests result: SUCCESS ==
+
+1 test OK.
+
+Total duration: 17.5 sec
+Total tests: run=153 skipped=7
+Total test files: run=1/1
+Result: SUCCESS
+
+candidate-focus
+== Tests result: SUCCESS ==
+
+All 7 tests OK.
+
+Total duration: 7.1 sec
+Total tests: run=1,362 skipped=43
+Total test files: run=7/7
+Result: SUCCESS
+
+candidate
+== Tests result: SUCCESS ==
+
+78 tests expected to be skipped (not listed)
+
+19 tests skipped:
+    test_bz2 test_dbm_gnu test_dbm_ndbm test_dbm_sqlite3
+    test_gdb.test_backtrace test_gdb.test_cfunction
+    test_gdb.test_cfunction_full test_gdb.test_jit test_gdb.test_misc
+    test_gdb.test_pretty_print test_idle test_readline test_sqlite3
+    test_tcl test_tkinter test_ttk test_ttk_textonly test_turtle
+    test_zstd
+
+9 tests skipped (resource denied):
+    test_curses test_peg_generator test_smtpnet test_socketserver
+    test_urllib2net test_urllibnet test_winsound test_xpickle
+    test_zipfile64
+
+459 tests OK.
+
+Total duration: 5 min 46 sec
+Total tests: run=51,693 skipped=3,208
+Total test files: run=556/565 skipped=97 resource_denied=9
+Result: SUCCESS
+
+Parity check (exit 0)
+files 565 565
+JUnit cases 51693 51693
+summary lines 2 2
