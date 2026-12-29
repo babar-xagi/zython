@@ -3,31 +3,50 @@
 set -euo pipefail
 src=.work/candidate-src
 build=.work/candidate
-patch=$PWD/patches/count_u8.patch
 pin=ee496ee14194dd3a3f86047d8697ebd07f90e708
 [[ $(realpath "$src") == "$PWD/$src" && $(realpath "$build") == "$PWD/$build" ]]
 [[ $(git -C "$src" rev-parse HEAD) == "$pin" ]]
 grep -Eq '^srcdir=[[:space:]]+\.\./candidate-src$' "$build/Makefile"
 
-case ${1:-zig} in
-    zig)
-        [[ $(uname -sm) == "Linux x86_64" && $(zig version) == 0.17.1 ]]
-        zig build-obj src/stringlib/count_u8.zig -mcpu baseline -fllvm \
-            -O ReleaseFast -fPIC -femit-bin="$build/zython_count.o"
+mode=${1:-zig}
+case "$mode" in
+    zig|u8) [[ $(uname -sm) == "Linux x86_64" && $(zig version) == 0.17.1 ]] ;;
+    c) ;;
+    *) echo 'Usage: bash tools/build_count.sh [zig|u8|c]' >&2; exit 2 ;;
+esac
+
+objects=()
+for width in u8 u16; do
+    patch=$PWD/patches/count_$width.patch
+    object=zython_count.o
+    if [[ $width == u16 ]]; then object=zython_count_u16.o; fi
+    if [[ $mode == zig || $mode == "$width" ]]; then
+        zig build-obj "src/stringlib/count_$width.zig" -mcpu baseline -fllvm \
+            -O ReleaseFast -fPIC -femit-bin="$build/$object"
+        objects+=("$object")
         if ! git -C "$src" apply --reverse --check "$patch" 2>/dev/null; then
             git -C "$src" apply "$patch"
         fi
-        # Both the bootstrap executables and libpython use OBJECT_OBJS.
-        sed 's/^OBJECT_OBJS=/OBJECT_OBJS= zython_count.o /' \
-            "$build/Makefile" > "$build/Makefile.zython"
-        grep -q '^OBJECT_OBJS= zython_count.o ' "$build/Makefile.zython"
-        make -C "$build" -f Makefile.zython -j6
-        nm "$build/python" | grep ' T zython_count_u8$'
-        ;;
-    c)
+    elif git -C "$src" apply --reverse --check "$patch" 2>/dev/null; then
         git -C "$src" apply --reverse "$patch"
-        make -C "$build" -j6
-        if nm "$build/python" | grep ' T zython_count_u8$'; then exit 1; fi
-        ;;
-    *) echo 'Usage: bash tools/build_count.sh [zig|c]' >&2; exit 2 ;;
-esac
+    else
+        git -C "$src" apply --check "$patch"
+    fi
+done
+
+# The bootstrap executables and libpython share OBJECT_OBJS.
+if [[ $mode == c ]]; then
+    make -C "$build" -j6
+else
+    sed "s/^OBJECT_OBJS=/OBJECT_OBJS= ${objects[*]} /" \
+        "$build/Makefile" > "$build/Makefile.zython"
+    grep -q "^OBJECT_OBJS= ${objects[*]} " "$build/Makefile.zython"
+    make -C "$build" -f Makefile.zython -j6
+fi
+symbols=$(nm "$build/python")
+for width in u8 u16; do
+    actual=$(grep -c " T zython_count_$width$" <<< "$symbols" || true)
+    expected=0
+    if [[ $mode == zig || $mode == "$width" ]]; then expected=1; fi
+    [[ $actual == "$expected" ]] || { echo "Unexpected $width symbol count: $actual" >&2; exit 1; }
+done

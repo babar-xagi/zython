@@ -8,19 +8,22 @@ import timeit
 
 
 def worker():
+    wide = "--ucs2" in sys.argv
+    unit, needle = (chr(0x4e2d), chr(0x4e2d)) if wide else (b"x", 120)
     for line in sys.stdin:
         size = int(line)
-        data = b"x" * size
-        if data.count(120) != size:
+        data = unit * size
+        if data.count(needle) != size:
             raise ValueError(size)
-        timer = timeit.Timer("data.count(120)", globals={"data": data},
+        expr = "data.count(needle)" if wide else "data.count(120)"
+        timer = timeit.Timer(expr, globals={"data": data, "needle": needle},
                              timer=time.process_time_ns)
         timer.timeit(500)
         print(timer.timeit(50000) / 50000, flush=True)
 
 
 def launch(side):
-    return subprocess.Popen([f".work/{side}/python", __file__, "worker"],
+    return subprocess.Popen([f".work/{side}/python", __file__, "worker", *sys.argv[1:]],
                             text=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE)
 
 
@@ -30,7 +33,7 @@ def measure(proc, size):
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] == ["worker"]:
+    if sys.argv[1:2] == ["worker"]:
         worker()
     else:
         rng = random.Random(42)
