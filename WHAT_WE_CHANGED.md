@@ -2,6 +2,19 @@
 
 Read this record with [AGENTS.md](AGENTS.md) before implementing a change. Newest entries come first. The [tracker](migration.tsv) records per-file status.
 
+## 🐍 Phase 1 · 2026-12-29 · Four-byte Unicode counts
+
+| Area | Evidence |
+| --- | --- |
+| Original | [CPython count_char_no_maxcount](https://github.com/python/cpython/blob/ee496ee14194dd3a3f86047d8697ebd07f90e708/Objects/stringlib/fastsearch.h#L756-L796) compares each element and adds each match to a machine-sized total. The pinned reference is unchanged. |
+| Replacement | [count_u32.zig](src/stringlib/count_u32.zig) compares four full code points per vector, reduces in bounded batches and checks the scalar tail. The [adapter](patches/count_u32.patch) selects unrestricted single-character counts of at least 32 four-byte elements. CPython still manages slicing, needle conversion and ownership. |
+| Integration | The [build driver](tools/build_count.sh) links the third object. Shortening context in [count_u8.patch](patches/count_u8.patch) keeps patches independently reversible without changing its C code. A pilot in `count.h` slowed two-character counts and was discarded. |
+| Timing | 1 MiB medians fell from 54.99 to 25.04 µs, a paired 2.21× speedup. Splitting lines and summing counts improved 1.09×. Two-character counts measured 1.003× after moving dispatch into the specialized helper. [Report](reports/count-u32.md) · [Raw data](reports/count-u32-data.json) |
+| Verification | Both builds passed all 10 project tests and the same 10 focused CPython files (1,531 tests run, 52 skipped). The full default suites returned SUCCESS with 459 files passed, 97 skipped and 9 resource-denied. All 565 file outcomes and 51,693 JUnit outcomes matched, including 3,208 skipped cases. [Test summaries](reports/count-u32-tests.txt) |
+| Limits | Linux x86-64 with the default GIL. Very short scans show little benefit. Bounded counts, empty or longer needles and other search modes remain in C. |
+| Rollback | `bash tools/build_count.sh u16` restores the prior hybrid. Modes `u16`, `u8` and `c` each passed all 10 project tests. |
+| Next | Profile bounded single-character counts in replace workloads, including early exits. Keep the header partially ported. |
+
 ## 🧪 Phase 1 · 2026-12-29 · Two-byte Unicode counts
 
 | Area | Evidence |

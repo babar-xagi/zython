@@ -61,3 +61,24 @@ class CountTests(unittest.TestCase):
             self.assertEqual(data.count("\u01ff"), 0)
             self.assertEqual(data.count("\U0001ffff"), 0)
             self.assertEqual(data.replace("\uffff", "!", 3).count("!"), min(n, 3))
+
+    def test_u32_exact_codepoints_and_slices(self):
+        # Same low 16 bits, different planes. Include a surrogate and NUL.
+        marks = "\0\ud800\uffff\U00010000\U0001ffff\U0002ffff\U0010ffff"
+        rng = random.Random(31415)
+        text = marks + "".join(rng.choices(marks + "abc", k=1024))
+        for start in (0, 1, 2, 3, -200, -3000):
+            for stop in (31, 32, 33, 35, 127, -1, 4000):
+                for ch in marks + "b\U00030000":
+                    expected = sum(c == ch for c in text[start:stop])
+                    self.assertEqual(text.count(ch, start, stop), expected)
+
+    def test_u32_boundaries_and_fallbacks(self):
+        ch = "\U0010ffff"
+        for n in (*range(70), 65535, 65536, 65537, 1048577):
+            text = ch * n
+            self.assertEqual(text.count(ch), n)
+            self.assertEqual(text.count("\uffff"), 0)
+            self.assertEqual(text.count(ch * 2), n // 2)
+            self.assertEqual(text.count(""), n + 1)
+            self.assertEqual(text.replace(ch, "x", 2).count("x"), min(2, n))

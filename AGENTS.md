@@ -1,14 +1,14 @@
 # 🧭 Zython developer and agent guide
 
-Before every implementation read this guide, [WHAT_WE_CHANGED.md](WHAT_WE_CHANGED.md), [MIGRATION.md](MIGRATION.md), the relevant [tracker rows](migration.tsv) and the latest [Unicode report](reports/unicode.md). Verify the checkout matches the records before coding.
+Before every implementation read this guide, [WHAT_WE_CHANGED.md](WHAT_WE_CHANGED.md), [MIGRATION.md](MIGRATION.md), the relevant [tracker rows](migration.tsv), the [Unicode profile](reports/unicode.md) and [four-byte results](reports/count-u32.md). Verify the checkout matches the records before coding.
 
 ## 🎯 Mission and status
 
 Move CPython to Zig in small, measured steps. Preserve Python semantics, exceptions, ownership, extension compatibility and maintainability. Reject any speedup that compromises them.
 
 - **Phase 0** · [C baseline](reports/phase-0.md) and profiling are complete.
-- **Phase 1** · [One-byte counting](src/stringlib/count_u8.zig) handles unrestricted scans of at least 32 bytes through a [small adapter](patches/count_u8.patch). The [two-byte kernel](src/stringlib/count_u16.zig) handles the same mode for at least 32 two-byte elements. Use `bash tools/build_count.sh u8` to isolate the earlier implementation.
-- **Next** · Evaluate the four-byte path against the [Unicode control timings](reports/unicode.md) as its own change. Keep the existing C implementation where the advantage is uncertain.
+- **Phase 1** · [One-byte counting](src/stringlib/count_u8.zig) handles unrestricted scans of at least 32 bytes through a [small adapter](patches/count_u8.patch). The [two-byte kernel](src/stringlib/count_u16.zig) handles the same mode for at least 32 two-byte elements. The [four-byte kernel](src/stringlib/count_u32.zig) uses the same threshold through [the four-byte adapter](patches/count_u32.patch). Use `bash tools/build_count.sh u16` to restore the previous hybrid or `u8` for one-byte counting alone.
+- **Next** · Profile bounded single-character counts in replace workloads. Measure early exits and full scans separately before considering a port. Keep C if the gain is uncertain.
 - **Later** · Helpers, parser, compiler, objects and memory, execution and startup, modules, platforms and cutover. Follow the [phase gates](MIGRATION.md).
 
 ## 🔒 Workspace boundaries
@@ -67,5 +67,5 @@ done
 ```
 
 - **Integration** · Ensure the intended candidate path executes using tracing or instrumentation. Check fallback builds, stdout, stderr, exception types, exit codes, imports, scripts, extensions and edge cases. Exercise the full Zig test target once present. Review focused logs, reruns, environment changes and failures manually.
-- **Performance** · Follow the [Unicode protocol](reports/unicode.md) or [one-byte protocol](reports/phase-1.md). Interleave fresh processes on an idle machine. Match CPU, compiler flags, GIL, JIT, PGO/LTO, modules and hash seed. Compare spread, control timings, startup, memory and application impact. Recheck outliers. Reject unexplained regressions or gains within noise. Use pyperformance for broader claims.
+- **Performance** · Follow the [four-byte protocol](reports/count-u32.md), [two-byte protocol](reports/unicode.md) or [one-byte protocol](reports/phase-1.md). Interleave fresh processes on an idle machine. Match CPU, compiler flags, GIL, JIT, PGO/LTO, modules and hash seed. Compare spread, control timings, startup, memory and application impact. Recheck outliers. Reject unexplained regressions or gains within noise. Use pyperformance for broader claims.
 - **Evidence** · Publish commands, environment, raw timings, test summaries, compatibility limits and rollback. Record unmeasured fields explicitly. Never mark a whole file verified while any implementation in it remains pending.
