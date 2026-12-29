@@ -10,17 +10,22 @@ grep -Eq '^srcdir=[[:space:]]+\.\./candidate-src$' "$build/Makefile"
 
 mode=${1:-zig}
 case "$mode" in
-    zig|u8) [[ $(uname -sm) == "Linux x86_64" && $(zig version) == 0.17.1 ]] ;;
+    zig|u16|u8) [[ $(uname -sm) == "Linux x86_64" && $(zig version) == 0.17.1 ]] ;;
     c) ;;
-    *) echo 'Usage: bash tools/build_count.sh [zig|u8|c]' >&2; exit 2 ;;
+    *) echo 'Usage: bash tools/build_count.sh [zig|u16|u8|c]' >&2; exit 2 ;;
 esac
 
+# Each named width restores the hybrid through that migration step.
+enabled() {
+    [[ $mode == zig || $mode == "$1" || ($mode == u16 && $1 == u8) ]]
+}
+
 objects=()
-for width in u8 u16; do
+for width in u8 u16 u32; do
     patch=$PWD/patches/count_$width.patch
     object=zython_count.o
-    if [[ $width == u16 ]]; then object=zython_count_u16.o; fi
-    if [[ $mode == zig || $mode == "$width" ]]; then
+    if [[ $width != u8 ]]; then object=zython_count_$width.o; fi
+    if enabled "$width"; then
         zig build-obj "src/stringlib/count_$width.zig" -mcpu baseline -fllvm \
             -O ReleaseFast -fPIC -femit-bin="$build/$object"
         objects+=("$object")
@@ -44,9 +49,9 @@ else
     make -C "$build" -f Makefile.zython -j6
 fi
 symbols=$(nm "$build/python")
-for width in u8 u16; do
+for width in u8 u16 u32; do
     actual=$(grep -c " T zython_count_$width$" <<< "$symbols" || true)
     expected=0
-    if [[ $mode == zig || $mode == "$width" ]]; then expected=1; fi
+    if enabled "$width"; then expected=1; fi
     [[ $actual == "$expected" ]] || { echo "Unexpected $width symbol count: $actual" >&2; exit 1; }
 done

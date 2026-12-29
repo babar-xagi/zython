@@ -8,8 +8,11 @@ import timeit
 
 
 def worker():
-    wide = "--ucs2" in sys.argv
-    unit, needle = (chr(0x4e2d), chr(0x4e2d)) if wide else (b"x", 120)
+    wide = "--ucs2" in sys.argv or "--ucs4" in sys.argv
+    if wide:
+        unit = needle = chr(0x1f40d if "--ucs4" in sys.argv else 0x4e2d)
+    else:
+        unit, needle = b"x", 120
     for line in sys.stdin:
         size = int(line)
         data = unit * size
