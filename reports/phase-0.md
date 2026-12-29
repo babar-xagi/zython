@@ -1,10 +1,10 @@
-# Phase 0 performance analysis
+# 🔎 Phase 0 performance analysis
 
 **Recommendation.** First test a cheaper reduction for the single-byte count loop. It is the most concentrated, independently testable hotspot in these probes. The interpreter loop has wider reach. Measure representative applications before inferring which change would save the most time for Zython users. No Zig code was timed.
 
 [Raw timings and sample counts](phase-0.json) · [Probe source](../tools/probe.py) · [Reproduction](../README.md) · [Change history](../WHAT_WE_CHANGED.md)
 
-## What the measurements show
+## 📊 What the measurements show
 
 One call processes the input shown. Times are medians of nine batches in one process. Ranges are the minimum and maximum batch averages. Fractions count instruction samples inside the main executable, excluding shared libraries and extension modules. The workloads differ in size, so absolute times do not rank the components.
 
@@ -20,7 +20,7 @@ One call processes the input shown. Times are medians of nine batches in one pro
 
 The two count probes scan identical data with 52,428 matches. Their ranges and the single-process design do not establish a stable difference between string and byte performance. The mixed log workload uses split, conversion and aggregation. Its leading samples are distributed across several operations. Optimizing count alone has no demonstrated effect on that workload.
 
-## Which components matter
+## 🎯 Which components matter
 
 1. **Byte scan, first bounded experiment.** [fastsearch.h lines 757–795](https://github.com/python/cpython/blob/ee496ee14194dd3a3f86047d8697ebd07f90e708/Objects/stringlib/fastsearch.h#L757-L795) increments a count for each equal character with no early limit. [unicode_count_impl](https://github.com/python/cpython/blob/ee496ee14194dd3a3f86047d8697ebd07f90e708/Objects/unicodeobject.c#L11996-L12051) and [_Py_bytes_count](https://github.com/python/cpython/blob/ee496ee14194dd3a3f86047d8697ebd07f90e708/Objects/bytes_methods.c#L564-L600) reach the same template via [stringlib_count](https://github.com/python/cpython/blob/ee496ee14194dd3a3f86047d8697ebd07f90e708/Objects/stringlib/count.h#L7-L25). The compiler already vectorized these cases. Disassembling `unicode_count_impl` and `_Py_bytes_count` showed packed byte comparisons, widening operations and 64-bit additions. Test a vector mask and population count where supported. Check instruction cost, short-buffer overhead, tails and memory bandwidth. Compare equivalent compiler targets. The experiment can lose to the C baseline.
 2. **Evaluation loop and object lifetime, widest observed reach.** [ceval.c](https://github.com/python/cpython/blob/ee496ee14194dd3a3f86047d8697ebd07f90e708/Python/ceval.c#L1270), [bytecodes.c](https://github.com/python/cpython/blob/ee496ee14194dd3a3f86047d8697ebd07f90e708/Python/bytecodes.c#L679-L713), [longobject.c](https://github.com/python/cpython/blob/ee496ee14194dd3a3f86047d8697ebd07f90e708/Objects/longobject.c#L3978) and [obmalloc.c](https://github.com/python/cpython/blob/ee496ee14194dd3a3f86047d8697ebd07f90e708/Objects/obmalloc.c#L2581) interact on small integer operations. Frame evaluation includes opcode work. Its share cannot be attributed solely to dispatch. Profile opcode mix, allocations and reference churn separately. Generated cases must stay consistent with their definitions. Preserve overflow fallback, tracing, ownership and error semantics.
@@ -30,7 +30,7 @@ The two count probes scan identical data with 52,428 matches. Their ranges and t
 
 A high sample share estimates work in the sampled region. It cannot predict how much of that work is removable. For example, if a future application spends 5% of its time counting bytes, halving that operation saves only 2.5% of total time. The earlier string comparison pilot did not appear among the leading samples.
 
-## Measurement protocol
+## 🧪 Measurement protocol
 
 - Upstream [ee496ee](https://github.com/python/cpython/tree/ee496ee14194dd3a3f86047d8697ebd07f90e708), CPython 3.16.0a3+dev. Ubuntu 26.04.1 on WSL x86-64, Intel Core i5-10210U. GCC 15.2.0, `-O3 -g -DNDEBUG`, default GIL, no JIT, PGO or LTO. No Zig implementation. See [README](../README.md) for the exact build and commands.
 - The process was pinned to logical CPU 2 with hash seed 0. Five result checks precede each timing. Batches double to at least 50 ms before nine timing rounds. Each round uses elapsed time per call. The profiler runs separately for three CPU seconds per workload using glibc profil, ELF mappings and addr2line. The source name can identify an inlined function.
