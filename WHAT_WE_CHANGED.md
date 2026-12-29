@@ -2,6 +2,19 @@
 
 Read this record with [AGENTS.md](AGENTS.md) before implementing a change. Newest entries come first. The [tracker](migration.tsv) records per-file status.
 
+## 🧪 Phase 1 · 2026-12-29 · Two-byte Unicode counts
+
+| Area | Evidence |
+| --- | --- |
+| Selection | The [C profile](reports/unicode.md) found similar costs per character. At equal 1 MiB storage, two-byte scans took 113.48 µs and four-byte scans took 57.62 µs. Eight two-byte lanes fit in a baseline vector. |
+| Original | [Objects/stringlib/fastsearch.h](https://github.com/python/cpython/blob/ee496ee14194dd3a3f86047d8697ebd07f90e708/Objects/stringlib/fastsearch.h#L756-L795) counts equal elements in the unrestricted single-character branch. The pinned source remains unchanged. |
+| Replacement | [count_u16.zig](src/stringlib/count_u16.zig) exports `zython_count_u16`. The [candidate adapter](patches/count_u16.patch) routes at least 32 two-byte elements through the bounded SIMD reduction. Short scans, four-byte text and bounded counts remain in C. |
+| Results | 1 MiB medians fell from 116.38 to 24.96 µs. Paired speedup was 4.51× for counting alone and 1.13× for split-and-count. No general Python speedup is implied. [Raw pairs](reports/unicode-data.json) |
+| Verification | Both default suites returned SUCCESS. All 565 file outcomes matched (459 passed, 97 skipped, 9 resource-denied). All 51,693 JUnit case outcomes matched, including 3,208 skips. The same ten focused files passed on both builds (1,531 tests run, 52 skipped). [Test summaries](reports/unicode-tests.txt) |
+| Compatibility | Linux x86-64, default GIL. Same allocation and ownership rules. See [method and limits](reports/unicode.md). |
+| Rollback | `bash tools/build_count.sh u8` restores the previous hybrid. `bash tools/build_count.sh c` restores C. Both passed all eight project tests. |
+| Next | Four-byte Unicode counting is still in C. Require a separate measured win before porting it. |
+
 ## ⚡ Phase 1 · 2026-12-28 to 2026-12-29 · One-byte counts
 
 **Scope** · One branch of `count_char_no_maxcount` in [Objects/stringlib/fastsearch.h](https://github.com/python/cpython/blob/ee496ee14194dd3a3f86047d8697ebd07f90e708/Objects/stringlib/fastsearch.h#L756-L795). The original `cpython/` reference remains unchanged.

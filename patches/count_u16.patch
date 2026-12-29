@@ -1,0 +1,17 @@
+diff --git a/Objects/stringlib/fastsearch.h b/Objects/stringlib/fastsearch.h
+--- a/Objects/stringlib/fastsearch.h
++++ b/Objects/stringlib/fastsearch.h
+@@ -790,6 +790,13 @@ FASTSEARCH(const STRINGLIB_CHAR* s, Py_ssize_t n,
+             return STRINGLIB(rfind_char)(s, n, p[0]);
+         else {
+             if (maxcount == PY_SSIZE_T_MAX) {
++#if STRINGLIB_SIZEOF_CHAR == 2
++                /* n counts Py_UCS2 elements, not bytes. */
++                if (n >= 32) {
++                    extern size_t zython_count_u16(const Py_UCS2 *, size_t, Py_UCS2);
++                    return (Py_ssize_t)zython_count_u16(s, (size_t)n, p[0]);
++                }
++#endif
+                 return STRINGLIB(count_char_no_maxcount)(s, n, p[0]);
+             }
+             return STRINGLIB(count_char)(s, n, p[0], maxcount);

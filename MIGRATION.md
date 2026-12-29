@@ -22,7 +22,7 @@ Port the CPython implementation to Zig in small, reversible steps. Keep a runnab
 | Phase | Work | Evidence required to advance |
 | --- | --- | --- |
 | 0. Baseline | Pin revisions, build clean CPython, capture configure flags, available modules, test outcomes, exported symbols and benchmark results. Inspect actual compile commands and generator inputs. | Reproduce results from a fresh checkout. Record existing failures, skips and unavailable modules. |
-| 1. First Zig object | Evaluate the one-byte count loop in Objects/stringlib/fastsearch.h. | Verify the candidate selects Zig only for supported inputs. The interpreter starts and passes direct comparisons and regression tests. |
+| 1. First Zig object | Evaluate the one- and two-byte count loops in Objects/stringlib/fastsearch.h. | Verify the candidate selects Zig only for supported inputs. The interpreter starts and passes direct comparisons and regression tests. |
 | 2. Low-level helpers | Port Python/pyctype.c, then independent string, numeric and platform helpers. Establish shared ABI types and error conventions. | Boundary-value tests, debug and optimized builds, layout probes and an extension import pass. |
 | 3. Front end | Port Parser/lexer, token handling and PEG helpers. Teach the PEG and ASDL generators to emit Zig for the parser and AST. | Compare tokens, AST dumps with locations, and SyntaxError messages and spans on valid and invalid input. Run test_tokenize, test_grammar, test_peg_generator and test_ast. |
 | 4. Compiler | Move symbol analysis, codegen, flow graph optimization, assembly and code object creation in dependency order. Retain the existing VM as a consumer. | Compare disassembly, constants, exception tables and line mappings. Run test_compile, test_compiler_codegen, test_compiler_assemble and test_dis. |
@@ -34,14 +34,15 @@ Port the CPython implementation to Zig in small, reversible steps. Keep a runnab
 
 ## ⚡ Phase 1 scope
 
-The [Phase 0 profile](reports/phase-0.md) prioritized byte counting over the initial pystrcmp idea. The [experiment](reports/phase-1.md) covers **one branch** of `count_char_no_maxcount`.
+The [Phase 0 profile](reports/phase-0.md) prioritized byte counting over the initial pystrcmp idea. The [first experiment](reports/phase-1.md) and [Unicode follow-up](reports/unicode.md) cover two widths of `count_char_no_maxcount`.
 
 | Input | Implementation |
 | --- | --- |
 | One-byte elements, one-character needle, no count limit, at least 32 elements | [Zig kernel](src/stringlib/count_u8.zig) |
-| Shorter inputs, wider Unicode, bounded counts, other search modes | Original C |
+| Two-byte elements, one-character needle, no count limit, at least 32 elements | [Zig kernel](src/stringlib/count_u16.zig) |
+| Shorter inputs, four-byte Unicode, bounded counts, other search modes | Original C |
 
-The [candidate patch](patches/count_u8.patch) keeps the C path available. The file stays partially ported. Measure short and wide inputs before extending coverage. Require identical CPython test outcomes for every future change.
+The [one-byte](patches/count_u8.patch) and [two-byte](patches/count_u16.patch) adapters keep the C path available. The file stays partially ported. Measure four-byte inputs in a separate change before extending coverage. Require identical CPython test outcomes for every future change.
 
 ## 📋 Coverage and review
 

@@ -2,10 +2,11 @@
 
 Zython moves individual CPython operations to Zig while keeping Python behavior and extension compatibility intact.
 
-**Phase 1** · The first hybrid build targets unrestricted single-character counts in one-byte strings, bytes and bytearrays on Linux x86-64. The rest of the interpreter still uses CPython.
+**Phase 1** · The hybrid build uses Zig for unrestricted single-character counts in one- and two-byte strings, bytes and bytearrays with at least 32 elements on Linux x86-64. The rest of the interpreter still uses CPython.
 
 | 📚 Project guide | Contents |
 | --- | --- |
+| [Unicode profiling and results](reports/unicode.md) | Two-byte and four-byte comparison, two-byte implementation |
 | [Phase 1 results](reports/phase-1.md) | Timing comparisons, test parity and limitations |
 | [Phase 0 profile](reports/phase-0.md) | Why we selected this loop |
 | [Roadmap](MIGRATION.md) · [Tracker](migration.tsv) | Scope and implementation status |
@@ -72,7 +73,7 @@ bash tools/build_count.sh zig
 .work/candidate/python -c 'print(("a" * 4096).count("a"))'
 ```
 
-Run `bash tools/build_count.sh c` to reverse the patch and rebuild the C path. Run the Zig command again to restore the hybrid build. Keep all candidate build commands in this script so bootstrap and final binaries link the same objects.
+Run `bash tools/build_count.sh u8` to keep only the one-byte kernel. Use `bash tools/build_count.sh c` to reverse both patches and rebuild the C path. Run the Zig command again to restore the hybrid build. Keep all candidate build commands in this script so bootstrap and final binaries link the same objects.
 
 ## 🧪 Verify and measure
 
