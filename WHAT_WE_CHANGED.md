@@ -2,6 +2,19 @@
 
 Read this record with [AGENTS.md](AGENTS.md) before implementing a change. Newest entries come first. The [tracker](migration.tsv) records per-file status.
 
+## 🧩 Phase 2 · 2026-12-31 · Text and parser batch
+
+| Area | Evidence |
+| --- | --- |
+| Scope | The [source map](reports/text.md) covers eight pinned C files and their [Zig replacements](src/text). The batch adds text formatting, suggestions, arena allocation, GC stack handling, parser entry points, token lookup and source storage. The original reference is unchanged. |
+| Bounded counts | The [adapter](patches/bounded.patch) dispatches positive limits on buffers of 256 or more elements to [blocked scans](src/text/bounded.zig). Reuse all three SIMD kernels and cap the result. Short scans stay in C. |
+| Integration | [Build driver](tools/build_count.sh), [configured macro bridge](src/text/bridge.c) and [grammar inputs](tools/token_data.py). Compare each object ABI, module states, generated token data and native outcomes. |
+| Performance | Absent one-byte replacement on 1 MiB fell from 287.03 µs in C and 280.26 µs in the prior hybrid to 26.95 µs. Paired speedup over the prior hybrid was 10.74×. Grouped hex improved 1.58× and suggestions 2.09×. Compilation measured 0.953× in the mixed run and 0.994× in isolation. [Measurements](reports/text-data.json) |
+| Verification | All 565 file outcomes matched (459 passed, 97 skipped, 9 resource-denied). The 51,693 JUnit outcomes matched, including 3,208 skips. Both builds passed 19 project tests and 22 focused CPython files (2,880 tests run, 108 skipped). [Test report](reports/text-tests.txt) |
+| Limits | Non-debug Linux x86-64 glibc, default GIL. No general interpreter speedup established. Keep monitoring compilation. |
+| Rollback | `bash tools/build_count.sh core` restores the preceding ten helpers and unrestricted counts. `c` restores C. `zig` enables the full batch. |
+| Next | Profile compiler and tokenizer costs with representative files before extending the parser migration. |
+
 ## ⚙️ Phase 2 · 2026-12-31 · First core batch
 
 | Area | Evidence |

@@ -1,0 +1,164 @@
+CPython ee496ee14194dd3a3f86047d8697ebd07f90e708 | text batch
+ReleaseFast interpreter | 18 replacement objects, four counting objects and one C adapter
+zython_token.o
+zython_peg_api.o
+zython_source.o
+zython_count.o
+zython_count_u16.o
+zython_count_u32.o
+zython_bounded.o
+zython_bridge.o
+zython_getcompiler.o
+zython_getcopyright.o
+zython_getplatform.o
+zython_getversion.o
+zython_mysnprintf.o
+zython_mystrtoul.o
+zython_object_stack.o
+zython_pyarena.o
+zython_pyctype.o
+zython_pyfpe.o
+zython_pymath.o
+zython_getopt.o
+zython_pystrcmp.o
+zython_pystrhex.o
+zython_suggestions.o
+Dynamic symbols match the preceding hybrid. Module states match the baseline.
+Checked 116 modules (37 built-in, 69 shared, 1 n/a on linux-x86_64, 1 disabled, 8 missing, 0 failed on import)
+Native C harness passed with base and candidate archives.
+Numeric transcript matched 18980 conversions. All 16 CLI cases matched.
+ReleaseSafe and ReleaseFast: all six original kernel tests and native core checks passed.
+Text verification in ReleaseSafe and ReleaseFast
+7000 matching transcript lines
+test_arena_and_tokens (test_text.TextTests.test_arena_and_tokens) ... ok
+test_bounded_replace (test_text.TextTests.test_bounded_replace) ... ok
+test_hex (test_text.TextTests.test_hex) ... ok
+test_snprintf (test_text.TextTests.test_snprintf) ... ok
+test_suggestions (test_text.TextTests.test_suggestions) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.233s
+
+OK
+test_arena_and_tokens (test_text.TextTests.test_arena_and_tokens) ... ok
+test_bounded_replace (test_text.TextTests.test_bounded_replace) ... ok
+test_hex (test_text.TextTests.test_hex) ... ok
+test_snprintf (test_text.TextTests.test_snprintf) ... ok
+test_suggestions (test_text.TextTests.test_suggestions) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.224s
+
+OK
+Bounded dispatch (element bits, length)
+8 256
+8 257
+16 256
+16 257
+32 256
+32 257
+
+base | project tests
+----------------------------------------------------------------------
+Ran 19 tests in 1.615s
+
+OK
+
+candidate | project tests
+----------------------------------------------------------------------
+Ran 19 tests in 1.572s
+
+OK
+
+core | project tests
+----------------------------------------------------------------------
+Ran 19 tests in 3.580s
+
+OK
+
+c | project tests
+----------------------------------------------------------------------
+Ran 19 tests in 2.932s
+
+OK
+
+zig | project tests
+----------------------------------------------------------------------
+Ran 19 tests in 3.296s
+
+OK
+
+base | focused suite
+== Tests result: SUCCESS ==
+
+All 22 tests OK.
+
+Total duration: 12.4 sec
+Total tests: run=2,880 skipped=108
+Total test files: run=22/22
+Result: SUCCESS
+
+base | default suite
+== Tests result: SUCCESS ==
+
+78 tests expected to be skipped (not listed)
+
+19 tests skipped:
+    test_bz2 test_dbm_gnu test_dbm_ndbm test_dbm_sqlite3
+    test_gdb.test_backtrace test_gdb.test_cfunction
+    test_gdb.test_cfunction_full test_gdb.test_jit test_gdb.test_misc
+    test_gdb.test_pretty_print test_idle test_readline test_sqlite3
+    test_tcl test_tkinter test_ttk test_ttk_textonly test_turtle
+    test_zstd
+
+9 tests skipped (resource denied):
+    test_curses test_peg_generator test_smtpnet test_socketserver
+    test_urllib2net test_urllibnet test_winsound test_xpickle
+    test_zipfile64
+
+459 tests OK.
+
+Total duration: 6 min 3 sec
+Total tests: run=51,693 skipped=3,208
+Total test files: run=556/565 skipped=97 resource_denied=9
+Result: SUCCESS
+
+candidate | focused suite
+== Tests result: SUCCESS ==
+
+All 22 tests OK.
+
+Total duration: 27.3 sec
+Total tests: run=2,880 skipped=108
+Total test files: run=22/22
+Result: SUCCESS
+
+candidate | default suite
+== Tests result: SUCCESS ==
+
+78 tests expected to be skipped (not listed)
+
+19 tests skipped:
+    test_bz2 test_dbm_gnu test_dbm_ndbm test_dbm_sqlite3
+    test_gdb.test_backtrace test_gdb.test_cfunction
+    test_gdb.test_cfunction_full test_gdb.test_jit test_gdb.test_misc
+    test_gdb.test_pretty_print test_idle test_readline test_sqlite3
+    test_tcl test_tkinter test_ttk test_ttk_textonly test_turtle
+    test_zstd
+
+9 tests skipped (resource denied):
+    test_curses test_peg_generator test_smtpnet test_socketserver
+    test_urllib2net test_urllibnet test_winsound test_xpickle
+    test_zipfile64
+
+459 tests OK.
+
+Total duration: 7 min 2 sec
+Total tests: run=51,693 skipped=3,208
+Total test files: run=556/565 skipped=97 resource_denied=9
+Result: SUCCESS
+
+Comparison | C and hybrid
+files 565 565
+JUnit cases 51693 51693
+summary lines 2 2

@@ -932,7 +932,7 @@ Objects/stringlib/codecs.h	Objects and memory	planned	-	-
 Objects/stringlib/count.h	Objects and memory	planned	-	-
 Objects/stringlib/ctype.h	Objects and memory	planned	-	-
 Objects/stringlib/eq.h	Objects and memory	planned	-	-
-Objects/stringlib/fastsearch.h	All widths unrestricted count, n >= 32	partially ported	src/stringlib/count_u8.zig, src/stringlib/count_u16.zig, src/stringlib/count_u32.zig	reports/phase-1.md, reports/unicode.md, reports/count-u32.md
+Objects/stringlib/fastsearch.h	Unrestricted count >= 32, bounded count >= 256	partially ported	src/stringlib/count_u8.zig, src/stringlib/count_u16.zig, src/stringlib/count_u32.zig, src/text/bounded.zig	reports/phase-1.md, reports/unicode.md, reports/count-u32.md, reports/text.md
 Objects/stringlib/find.h	Objects and memory	planned	-	-
 Objects/stringlib/find_max_char.h	Objects and memory	planned	-	-
 Objects/stringlib/join.h	Objects and memory	planned	-	-
@@ -971,13 +971,13 @@ Parser/lexer/string.c	Front end	planned	-	-
 Parser/myreadline.c	Front end	planned	-	-
 Parser/parser.c	Generator review	planned	-	-
 Parser/parser_invalid.c	Generator review	planned	-	-
-Parser/peg_api.c	Front end	planned	-	-
+Parser/peg_api.c	Front end	verified	src/text/peg_api.zig	reports/text.md (Linux x86-64 glibc, non-debug GIL)
 Parser/pegen.c	Front end	planned	-	-
 Parser/pegen.h	Front end	planned	-	-
 Parser/pegen_errors.c	Front end	planned	-	-
 Parser/string_parser.c	Front end	planned	-	-
 Parser/string_parser.h	Front end	planned	-	-
-Parser/token.c	Front end	planned	-	-
+Parser/token.c	Front end	verified	src/text/token.zig	reports/text.md (Linux x86-64 glibc, non-debug GIL)
 Parser/tokenizer/api.c	Front end	planned	-	-
 Parser/tokenizer/decoder.c	Front end	planned	-	-
 Parser/tokenizer/helpers.c	Front end	planned	-	-
@@ -985,7 +985,7 @@ Parser/tokenizer/helpers.h	Front end	planned	-	-
 Parser/tokenizer/reader.c	Front end	planned	-	-
 Parser/tokenizer/reader.h	Front end	planned	-	-
 Parser/tokenizer/reader_internal.h	Front end	planned	-	-
-Parser/tokenizer/source.c	Front end	planned	-	-
+Parser/tokenizer/source.c	Front end	verified	src/text/source.zig	reports/text.md (Linux x86-64 glibc, non-debug GIL)
 Parser/tokenizer/source.h	Front end	planned	-	-
 Parser/tokenizer/tokenizer.h	Front end	planned	-	-
 Parser/tokenizer/types.h	Front end	planned	-	-
@@ -1106,9 +1106,9 @@ Python/legacy_tracing.c	Runtime and compiler	planned	-	-
 Python/lock.c	Runtime and compiler	planned	-	-
 Python/marshal.c	Runtime and compiler	planned	-	-
 Python/modsupport.c	Runtime and compiler	planned	-	-
-Python/mysnprintf.c	Runtime and compiler	planned	-	-
+Python/mysnprintf.c	Runtime and compiler	verified	src/text/mysnprintf.zig	reports/text.md (Linux x86-64 glibc, non-debug GIL)
 Python/mystrtoul.c	Runtime and compiler	verified	src/core/mystrtoul.zig	reports/core.md (Linux x86-64 glibc, default GIL)
-Python/object_stack.c	Runtime and compiler	planned	-	-
+Python/object_stack.c	Runtime and compiler	verified	src/text/object_stack.zig	reports/text.md (Linux x86-64 glibc, non-debug GIL)
 Python/opcode_targets.h	Runtime and compiler	planned	-	-
 Python/optimizer.c	Runtime and compiler	planned	-	-
 Python/parking_lot.c	Runtime and compiler	planned	-	-
@@ -1116,7 +1116,7 @@ Python/pathconfig.c	Runtime and compiler	planned	-	-
 Python/perf_jit_trampoline.c	Runtime and compiler	planned	-	-
 Python/perf_trampoline.c	Runtime and compiler	planned	-	-
 Python/preconfig.c	Runtime and compiler	planned	-	-
-Python/pyarena.c	Runtime and compiler	planned	-	-
+Python/pyarena.c	Runtime and compiler	verified	src/text/pyarena.zig	reports/text.md (Linux x86-64 glibc, non-debug GIL)
 Python/pyctype.c	Runtime and compiler	verified	src/core/pyctype.zig	reports/core.md (Linux x86-64 glibc, default GIL)
 Python/pyfpe.c	Runtime and compiler	verified	src/core/pyfpe.zig	reports/core.md (Linux x86-64 glibc, default GIL)
 Python/pyhash.c	Runtime and compiler	planned	-	-
@@ -1125,7 +1125,7 @@ Python/pymath.c	Runtime and compiler	verified	src/core/pymath.zig	reports/core.m
 Python/pystate.c	Runtime and compiler	planned	-	-
 Python/pystats.c	Runtime and compiler	planned	-	-
 Python/pystrcmp.c	Runtime and compiler	verified	src/core/pystrcmp.zig	reports/core.md (Linux x86-64 glibc, default GIL)
-Python/pystrhex.c	Runtime and compiler	planned	-	-
+Python/pystrhex.c	Runtime and compiler	verified	src/text/pystrhex.zig	reports/text.md (Linux x86-64 glibc, non-debug GIL)
 Python/pystrtod.c	Runtime and compiler	planned	-	-
 Python/pythonrun.c	Runtime and compiler	planned	-	-
 Python/pytime.c	Runtime and compiler	planned	-	-
@@ -1139,7 +1139,7 @@ Python/specialize.c	Runtime and compiler	planned	-	-
 Python/stackrefs.c	Runtime and compiler	planned	-	-
 Python/stdlib_module_names.h	Runtime and compiler	planned	-	-
 Python/structmember.c	Runtime and compiler	planned	-	-
-Python/suggestions.c	Runtime and compiler	planned	-	-
+Python/suggestions.c	Runtime and compiler	verified	src/text/suggestions.zig	reports/text.md (Linux x86-64 glibc, non-debug GIL)
 Python/symtable.c	Runtime and compiler	planned	-	-
 Python/sysmodule.c	Runtime and compiler	planned	-	-
 Python/thread.c	Runtime and compiler	planned	-	-
