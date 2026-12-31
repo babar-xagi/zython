@@ -41,13 +41,14 @@ The [Phase 0 profile](reports/phase-0.md) prioritized byte counting over the ini
 | One-byte elements, one-character needle, no count limit, at least 32 elements | [Zig kernel](src/stringlib/count_u8.zig) |
 | Two-byte elements, one-character needle, no count limit, at least 32 elements | [Zig kernel](src/stringlib/count_u16.zig) |
 | Four-byte elements, one-character needle, no count limit, at least 32 elements | [Zig kernel](src/stringlib/count_u32.zig) |
-| Shorter inputs, bounded counts, other search modes | Original C |
+| Positive bounded counts of a single character, at least 256 elements | [Zig blocks](src/text/bounded.zig) |
+| Shorter inputs, other search modes | Original C |
 
-The [one-byte](patches/count_u8.patch), [two-byte](patches/count_u16.patch) and [four-byte](patches/count_u32.patch) adapters keep C available. The header remains partially ported. Next, profile bounded counts with early and late matches. Require identical CPython test outcomes for every future change.
+The [one-byte](patches/count_u8.patch), [two-byte](patches/count_u16.patch) and [four-byte](patches/count_u32.patch) adapters keep C available. The header remains partially ported. The [bounded adapter](patches/bounded.patch) also uses the three count kernels. Require identical CPython test outcomes for every future change.
 
 ## ⚙️ Phase 2 helpers
 
-The [first batch](reports/core.md) replaces ten C objects on the pinned Linux build. The build checks symbol contracts for each object before linking. Use `counts` for the previous hybrid. Further work includes bounded scans, string helpers and other configurations. This phase remains open.
+The [first batch](reports/core.md) replaces ten C objects on the pinned Linux build. The build checks symbol contracts for each object before linking. Use `counts` for the previous hybrid. The [text batch](reports/text.md) adds eight C object replacements and a bounded scan. This includes the first three front-end objects. The rest of the parser and lexer stay in C. Use `core` to undo the text batch. Profile compile costs before extending coverage. Phases 2 and 3 remain open.
 
 ## 📋 Coverage and review
 
