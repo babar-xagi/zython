@@ -1,6 +1,6 @@
 # 🧭 Zython developer and agent guide
 
-Before every implementation read this guide, [WHAT_WE_CHANGED.md](WHAT_WE_CHANGED.md), [MIGRATION.md](MIGRATION.md), the relevant [tracker rows](migration.tsv), the [Unicode profile](reports/unicode.md) and [four-byte results](reports/count-u32.md). Verify the checkout matches the records before coding.
+Before every implementation read this guide, [WHAT_WE_CHANGED.md](WHAT_WE_CHANGED.md), [MIGRATION.md](MIGRATION.md), the relevant [tracker rows](migration.tsv), the [Unicode profile](reports/unicode.md), [four-byte results](reports/count-u32.md) and the [core batch report](reports/core.md). Verify the checkout matches the records before coding.
 
 ## 🎯 Mission and status
 
@@ -8,6 +8,7 @@ Move CPython to Zig in small, measured steps. Preserve Python semantics, excepti
 
 - **Phase 0** · [C baseline](reports/phase-0.md) and profiling are complete.
 - **Phase 1** · [One-byte counting](src/stringlib/count_u8.zig) handles unrestricted scans of at least 32 bytes through a [small adapter](patches/count_u8.patch). The [two-byte kernel](src/stringlib/count_u16.zig) handles the same mode for at least 32 two-byte elements. The [four-byte kernel](src/stringlib/count_u32.zig) uses the same threshold through [the four-byte adapter](patches/count_u32.patch). Use `bash tools/build_count.sh u16` to restore the previous hybrid or `u8` for one-byte counting alone.
+- **Phase 2** · [Ten core helpers](reports/core.md) in [src/core](src/core) replace matching C objects on Linux x86-64 glibc. The full build mode is `zig`. Use `counts` for the three earlier kernels alone.
 - **Next** · Profile bounded single-character counts in replace workloads. Measure early exits and full scans separately before considering a port. Keep C if the gain is uncertain.
 - **Later** · Helpers, parser, compiler, objects and memory, execution and startup, modules, platforms and cutover. Follow the [phase gates](MIGRATION.md).
 
@@ -26,7 +27,7 @@ Never run builds, tests, formatters, generators, installations or Git operations
 ## 🔁 One change per cycle
 
 1. **Sync.** Read the records above. Check `git status --short --branch` and preserve unrelated edits. From clean main, run `git pull --ff-only origin main` and create a topic branch. For existing branches integrate current upstream before coding.
-2. **Choose.** Define one measurable hypothesis and rejection criterion. Rank by CPU cost, application frequency, removable work, risk and testability. Aim for 100–200 implementation lines where practical. Keep every diff independently reviewable.
+2. **Choose.** Define one measurable hypothesis and rejection criterion. Rank by CPU cost, application frequency, removable work, risk and testability. Aim for 100–200 implementation lines where practical. Keep every diff independently reviewable. For a batch, map each object to its original and compare all affected contracts in the same verified build.
 3. **Prepare.** Record the pinned file, callers, generated inputs, ABI, ownership and affected tests. Update the tracker. Add differential cases first. Use C as the oracle.
 4. **Implement.** Stage only in the candidate. Keep a reversible C path. Respect type widths, alignment, reference lifetimes, exceptions, bounds, aliasing and allocation failures. Assume no padding or implicit ASCII. Use clear names, explicit allocators and scoped cleanup. Explain unsafe assumptions. Modify generators at their source and confirm deterministic output.
 5. **Verify.** Run every gate below. Investigate failures and fix affected coverage gaps. Never suppress tests or trade compatibility for faster timings. Leave unverifiable changes local.
@@ -44,7 +45,9 @@ Run from the Zython root after [building both interpreters](README.md). Use a fr
 
 ```bash
 set -euo pipefail
-zig fmt --check src/stringlib/*.zig
+zig fmt --check src/stringlib/*.zig src/core/*.zig
+bash tests/verify_core.sh
+.work/base/python tests/verify_core.py
 for mode in ReleaseSafe ReleaseFast; do
   for file in src/stringlib/*.zig; do
     zig test "$file" -O "$mode" -mcpu baseline -fllvm
@@ -58,7 +61,7 @@ for side in base candidate; do
     cd ".work/$side"
     ./python -m test -j4 --randseed 42 test_str test_bytes test_dict test_int \
       test_json test_compile test_memoryview test_unicodedata test_unicode_identifiers \
-      test_capi.test_unicode > "$logs/$side-focus.log" 2>&1
+      test_capi.test_unicode test_cmd_line test_sys test_math test_float > "$logs/$side-focus.log" 2>&1
     ./python -m test -j6 --randseed 42 --timeout 300 \
       --junit-xml "$logs/$side.xml" > "$logs/$side.log" 2>&1
   )
@@ -67,5 +70,5 @@ done
 ```
 
 - **Integration** · Ensure the intended candidate path executes using tracing or instrumentation. Check fallback builds, stdout, stderr, exception types, exit codes, imports, scripts, extensions and edge cases. Exercise the full Zig test target once present. Review focused logs, reruns, environment changes and failures manually.
-- **Performance** · Follow the [four-byte protocol](reports/count-u32.md), [two-byte protocol](reports/unicode.md) or [one-byte protocol](reports/phase-1.md). Interleave fresh processes on an idle machine. Match CPU, compiler flags, GIL, JIT, PGO/LTO, modules and hash seed. Compare spread, control timings, startup, memory and application impact. Recheck outliers. Reject unexplained regressions or gains within noise. Use pyperformance for broader claims.
+- **Performance** · Follow the [core protocol](reports/core.md), [four-byte protocol](reports/count-u32.md), [two-byte protocol](reports/unicode.md) or [one-byte protocol](reports/phase-1.md). Interleave fresh processes on an idle machine. Match CPU, compiler flags, GIL, JIT, PGO/LTO, modules and hash seed. Compare spread, control timings, startup, memory and application impact. Recheck outliers. Reject unexplained regressions or gains within noise. Use pyperformance for broader claims.
 - **Evidence** · Publish commands, environment, raw timings, test summaries, compatibility limits and rollback. Record unmeasured fields explicitly. Never mark a whole file verified while any implementation in it remains pending.

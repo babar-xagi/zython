@@ -2,6 +2,17 @@
 
 Read this record with [AGENTS.md](AGENTS.md) before implementing a change. Newest entries come first. The [tracker](migration.tsv) records per-file status.
 
+## ⚙️ Phase 2 · 2026-12-31 · First core batch
+
+| Area | Evidence |
+| --- | --- |
+| Scope | Replaced ten `Python/*.c` objects in one linked build. The [source map](reports/core.md) lists the pinned originals, callers, contracts and [Zig replacements](src/core). The protected reference and baseline source remain clean. |
+| Design | Compile ASCII tables and digit limits at build time. Preserve bounded and unbounded comparisons, integer end pointers, errno, wide CLI arguments, static metadata and x87 state. The [driver](tools/build_count.sh) checks symbol names, visibility, kind and data size before linking. |
+| Performance | For 4 KiB case-insensitive comparisons, the previous hybrid took 4.404 µs unbounded and 6.748 µs bounded. The new build took 2.243 µs and 2.679 µs. Median paired gains were 2.00× and 2.59×. Decimal conversion improved 1.14×. Startup and Python integer summation showed no clear change. [Raw data](reports/core-data.json) |
+| Verification | All 565 file outcomes matched (459 passed, 97 skipped, 9 resource-denied). All 51,693 JUnit outcomes matched, including 3,208 skips. Both builds passed 14 project tests and 14 focused CPython files (1,868 tests run, 77 skipped). [Results](reports/core-tests.txt) |
+| Limits and rollback | Verified on Linux x86-64 glibc with the default GIL. `bash tools/build_count.sh counts` restores the earlier hybrid, `c` restores C, and `zig` restores this batch. Other platforms, free threading and general application speed remain unmeasured. |
+| Next | Profile bounded single-character replace scans across widths and review the next group of string helpers. Keep unverified implementations in C. |
+
 ## 🐍 Phase 1 · 2026-12-29 · Four-byte Unicode counts
 
 | Area | Evidence |

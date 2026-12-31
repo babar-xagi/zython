@@ -10,14 +10,14 @@ grep -Eq '^srcdir=[[:space:]]+\.\./candidate-src$' "$build/Makefile"
 
 mode=${1:-zig}
 case "$mode" in
-    zig|u16|u8) [[ $(uname -sm) == "Linux x86_64" && $(zig version) == 0.17.1 ]] ;;
+    zig|counts|u16|u8) [[ $(uname -sm) == "Linux x86_64" && $(zig version) == 0.17.1 ]] ;;
     c) ;;
-    *) echo 'Usage: bash tools/build_count.sh [zig|u16|u8|c]' >&2; exit 2 ;;
+    *) echo 'Usage: bash tools/build_count.sh [zig|counts|u16|u8|c]' >&2; exit 2 ;;
 esac
 
 # Each named width restores the hybrid through that migration step.
 enabled() {
-    [[ $mode == zig || $mode == "$1" || ($mode == u16 && $1 == u8) ]]
+    [[ $mode == zig || $mode == counts || $mode == "$1" || ($mode == u16 && $1 == u8) ]]
 }
 
 objects=()
@@ -39,6 +39,33 @@ for width in u8 u16 u32; do
     fi
 done
 
+# Generate compile-time inputs with the same compiler and flags as CPython.
+# Each Zig object replaces one C object in PYTHON_OBJS, including bootstrap.
+build_core() {
+    local name obj
+    make -C "$build" -f Makefile -f ../../tools/core.mk zython-config
+    for name in "${core[@]}"; do
+        obj=zython_$name.o
+        zig build-obj -mcpu baseline -fllvm -O ReleaseFast -fPIC \
+            --dep config -Mroot="src/core/$name.zig" -Mconfig="$build/config.zig" \
+            -femit-bin="$build/$obj"
+        # Refuse missing exports or extra ABI symbols for this configuration.
+        exports "$build/Python/$name.o" > "$build/$name.c-abi"
+        exports "$build/$obj" > "$build/$name.zig-abi"
+        diff -u "$build/$name.c-abi" "$build/$name.zig-abi"
+        sed -i "s|Python/$name\\.o |$obj |g" "$build/Makefile.zython"
+        grep -qF "$obj " "$build/Makefile.zython"
+    done
+}
+
+exports() {
+    readelf -sW "$1" | awk '$5=="GLOBAL" && $7!="UND" {
+        print $8, $4, $6, ($4=="OBJECT" ? $3 : "-")
+    }' | sort
+}
+
+core=(pyctype pystrcmp mystrtoul getopt getcompiler getcopyright getplatform getversion pymath pyfpe)
+
 # The bootstrap executables and libpython share OBJECT_OBJS.
 if [[ $mode == c ]]; then
     make -C "$build" -j6
@@ -46,6 +73,7 @@ else
     sed "s/^OBJECT_OBJS=/OBJECT_OBJS= ${objects[*]} /" \
         "$build/Makefile" > "$build/Makefile.zython"
     grep -q "^OBJECT_OBJS= ${objects[*]} " "$build/Makefile.zython"
+    if [[ $mode == zig ]]; then build_core; fi
     make -C "$build" -f Makefile.zython -j6
 fi
 symbols=$(nm "$build/python")

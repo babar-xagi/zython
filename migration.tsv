@@ -1084,11 +1084,11 @@ Python/gc_free_threading.c	Runtime and compiler	planned	-	-
 Python/gc_gil.c	Runtime and compiler	planned	-	-
 Python/generated_cases.c.h	Generator review	planned	-	-
 Python/getargs.c	Runtime and compiler	planned	-	-
-Python/getcompiler.c	Runtime and compiler	planned	-	-
-Python/getcopyright.c	Runtime and compiler	planned	-	-
-Python/getopt.c	Runtime and compiler	planned	-	-
-Python/getplatform.c	Runtime and compiler	planned	-	-
-Python/getversion.c	Runtime and compiler	planned	-	-
+Python/getcompiler.c	Runtime and compiler	verified	src/core/getcompiler.zig	reports/core.md (Linux x86-64 glibc, default GIL)
+Python/getcopyright.c	Runtime and compiler	verified	src/core/getcopyright.zig	reports/core.md (Linux x86-64 glibc, default GIL)
+Python/getopt.c	Runtime and compiler	verified	src/core/getopt.zig	reports/core.md (Linux x86-64 glibc, default GIL)
+Python/getplatform.c	Runtime and compiler	verified	src/core/getplatform.zig	reports/core.md (Linux x86-64 glibc, default GIL)
+Python/getversion.c	Runtime and compiler	verified	src/core/getversion.zig	reports/core.md (Linux x86-64 glibc, default GIL)
 Python/hamt.c	Runtime and compiler	planned	-	-
 Python/hashtable.c	Runtime and compiler	planned	-	-
 Python/import.c	Runtime and compiler	planned	-	-
@@ -1107,7 +1107,7 @@ Python/lock.c	Runtime and compiler	planned	-	-
 Python/marshal.c	Runtime and compiler	planned	-	-
 Python/modsupport.c	Runtime and compiler	planned	-	-
 Python/mysnprintf.c	Runtime and compiler	planned	-	-
-Python/mystrtoul.c	Runtime and compiler	planned	-	-
+Python/mystrtoul.c	Runtime and compiler	verified	src/core/mystrtoul.zig	reports/core.md (Linux x86-64 glibc, default GIL)
 Python/object_stack.c	Runtime and compiler	planned	-	-
 Python/opcode_targets.h	Runtime and compiler	planned	-	-
 Python/optimizer.c	Runtime and compiler	planned	-	-
@@ -1117,14 +1117,14 @@ Python/perf_jit_trampoline.c	Runtime and compiler	planned	-	-
 Python/perf_trampoline.c	Runtime and compiler	planned	-	-
 Python/preconfig.c	Runtime and compiler	planned	-	-
 Python/pyarena.c	Runtime and compiler	planned	-	-
-Python/pyctype.c	Runtime and compiler	planned	-	-
-Python/pyfpe.c	Runtime and compiler	planned	-	-
+Python/pyctype.c	Runtime and compiler	verified	src/core/pyctype.zig	reports/core.md (Linux x86-64 glibc, default GIL)
+Python/pyfpe.c	Runtime and compiler	verified	src/core/pyfpe.zig	reports/core.md (Linux x86-64 glibc, default GIL)
 Python/pyhash.c	Runtime and compiler	planned	-	-
 Python/pylifecycle.c	Runtime and compiler	planned	-	-
-Python/pymath.c	Runtime and compiler	planned	-	-
+Python/pymath.c	Runtime and compiler	verified	src/core/pymath.zig	reports/core.md (Linux x86-64 glibc, default GIL)
 Python/pystate.c	Runtime and compiler	planned	-	-
 Python/pystats.c	Runtime and compiler	planned	-	-
-Python/pystrcmp.c	Runtime and compiler	planned	-	-
+Python/pystrcmp.c	Runtime and compiler	verified	src/core/pystrcmp.zig	reports/core.md (Linux x86-64 glibc, default GIL)
 Python/pystrhex.c	Runtime and compiler	planned	-	-
 Python/pystrtod.c	Runtime and compiler	planned	-	-
 Python/pythonrun.c	Runtime and compiler	planned	-	-
