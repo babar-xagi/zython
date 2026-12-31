@@ -1,0 +1,125 @@
+CPython ee496ee14194dd3a3f86047d8697ebd07f90e708 | core batch
+ReleaseFast interpreter | ten replacement objects
+zython_count.o
+zython_count_u16.o
+zython_count_u32.o
+zython_getcompiler.o
+zython_getcopyright.o
+zython_getplatform.o
+zython_getversion.o
+zython_mystrtoul.o
+zython_pyctype.o
+zython_pyfpe.o
+zython_pymath.o
+zython_getopt.o
+zython_pystrcmp.o
+Dynamic symbols match the preceding hybrid. Module states match the baseline.
+Checked 116 modules (37 built-in, 69 shared, 1 n/a on linux-x86_64, 1 disabled, 8 missing, 0 failed on import)
+Native C harness passed with base and candidate archives.
+Native core checks and six stringlib unit tests passed in both ReleaseSafe and ReleaseFast.
+Numeric transcript matched 18980 conversions. All 16 CLI cases matched.
+
+base | project tests
+----------------------------------------------------------------------
+Ran 14 tests in 1.663s
+
+OK
+
+candidate | project tests
+----------------------------------------------------------------------
+Ran 14 tests in 1.536s
+
+OK
+
+counts | project tests
+----------------------------------------------------------------------
+Ran 14 tests in 2.049s
+
+OK
+
+c | project tests
+----------------------------------------------------------------------
+Ran 14 tests in 2.624s
+
+OK
+
+zig | project tests
+----------------------------------------------------------------------
+Ran 14 tests in 2.119s
+
+OK
+
+base | focused suite
+== Tests result: SUCCESS ==
+
+All 14 tests OK.
+
+Total duration: 10.9 sec
+Total tests: run=1,868 skipped=77
+Total test files: run=14/14
+Result: SUCCESS
+
+base | default suite
+== Tests result: SUCCESS ==
+
+78 tests expected to be skipped (not listed)
+
+19 tests skipped:
+    test_bz2 test_dbm_gnu test_dbm_ndbm test_dbm_sqlite3
+    test_gdb.test_backtrace test_gdb.test_cfunction
+    test_gdb.test_cfunction_full test_gdb.test_jit test_gdb.test_misc
+    test_gdb.test_pretty_print test_idle test_readline test_sqlite3
+    test_tcl test_tkinter test_ttk test_ttk_textonly test_turtle
+    test_zstd
+
+9 tests skipped (resource denied):
+    test_curses test_peg_generator test_smtpnet test_socketserver
+    test_urllib2net test_urllibnet test_winsound test_xpickle
+    test_zipfile64
+
+459 tests OK.
+
+Total duration: 5 min 12 sec
+Total tests: run=51,693 skipped=3,208
+Total test files: run=556/565 skipped=97 resource_denied=9
+Result: SUCCESS
+
+candidate | focused suite
+== Tests result: SUCCESS ==
+
+All 14 tests OK.
+
+Total duration: 10.2 sec
+Total tests: run=1,868 skipped=77
+Total test files: run=14/14
+Result: SUCCESS
+
+candidate | default suite
+== Tests result: SUCCESS ==
+
+78 tests expected to be skipped (not listed)
+
+19 tests skipped:
+    test_bz2 test_dbm_gnu test_dbm_ndbm test_dbm_sqlite3
+    test_gdb.test_backtrace test_gdb.test_cfunction
+    test_gdb.test_cfunction_full test_gdb.test_jit test_gdb.test_misc
+    test_gdb.test_pretty_print test_idle test_readline test_sqlite3
+    test_tcl test_tkinter test_ttk test_ttk_textonly test_turtle
+    test_zstd
+
+9 tests skipped (resource denied):
+    test_curses test_peg_generator test_smtpnet test_socketserver
+    test_urllib2net test_urllibnet test_winsound test_xpickle
+    test_zipfile64
+
+459 tests OK.
+
+Total duration: 5 min 30 sec
+Total tests: run=51,693 skipped=3,208
+Total test files: run=556/565 skipped=97 resource_denied=9
+Result: SUCCESS
+
+Comparison | C and hybrid
+files 565 565
+JUnit cases 51693 51693
+summary lines 2 2

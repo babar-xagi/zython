@@ -45,6 +45,10 @@ The [Phase 0 profile](reports/phase-0.md) prioritized byte counting over the ini
 
 The [one-byte](patches/count_u8.patch), [two-byte](patches/count_u16.patch) and [four-byte](patches/count_u32.patch) adapters keep C available. The header remains partially ported. Next, profile bounded counts with early and late matches. Require identical CPython test outcomes for every future change.
 
+## ⚙️ Phase 2 helpers
+
+The [first batch](reports/core.md) replaces ten C objects on the pinned Linux build. The build checks symbol contracts for each object before linking. Use `counts` for the previous hybrid. Further work includes bounded scans, string helpers and other configurations. This phase remains open.
+
 ## 📋 Coverage and review
 
 Use [migration.tsv](migration.tsv) as the per-file checklist. The initial group is a routing hint. Inspect the implementation and its generator before assigning work. A header may contain executable code and a .c file may be included by another file. Three extra rows cover `Modules/config.c.in`, `pyconfig.h.in` and `Modules/_testcapi_feature_macros.inc`. Add any other embedded C and generated build products discovered during the build audit.

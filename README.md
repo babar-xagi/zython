@@ -2,10 +2,11 @@
 
 Zython moves individual CPython operations to Zig while keeping Python behavior and extension compatibility intact.
 
-**Phase 1** · The hybrid build uses Zig for unrestricted single-character counts in strings of all three storage widths, bytes and bytearrays with at least 32 elements on Linux x86-64. The rest of the interpreter still uses CPython.
+**Phase 2** · The hybrid build uses Zig for unrestricted single-character counts in strings of all three storage widths, bytes and bytearrays with at least 32 elements on Linux x86-64. It also replaces ten core C objects with Zig helpers for ASCII, integer parsing, CLI options, build information and floating point. The remaining implementation uses CPython.
 
 | 📚 Project guide | Contents |
 | --- | --- |
+| [Core helpers](reports/core.md) | Ten object replacements, C API benchmarks and tests |
 | [Four-byte Unicode](reports/count-u32.md) | SIMD counts, boundary tests and rollback |
 | [Unicode profiling and results](reports/unicode.md) | Two-byte and four-byte comparison, two-byte implementation |
 | [Phase 1 results](reports/phase-1.md) | Timing comparisons, test parity and limitations |
@@ -15,7 +16,7 @@ Zython moves individual CPython operations to Zig while keeping Python behavior 
 
 ## 🔒 Prepare the C baseline
 
-Use Linux x86-64 with Git, GCC, GNU make, binutils, taskset and CPython build dependencies including libffi. Run commands from the Zython root. Use fresh destinations and preserve existing directories.
+Use Linux x86-64 with glibc, Git, GCC, GNU make, binutils, taskset and CPython build dependencies including libffi. Run commands from the Zython root. Use fresh destinations and preserve existing directories.
 
 <details>
 <summary>Fresh checkout only · Provision the original once</summary>
@@ -74,7 +75,7 @@ bash tools/build_count.sh zig
 .work/candidate/python -c 'print(("a" * 4096).count("a"))'
 ```
 
-Run `bash tools/build_count.sh u16` to disable only four-byte counting or `bash tools/build_count.sh u8` to keep only the one-byte kernel. Use `bash tools/build_count.sh c` to reverse all three patches and rebuild the C path. Run the Zig command again to restore the hybrid build. Keep all candidate build commands in this script so bootstrap and final binaries link the same objects.
+Run `bash tools/build_count.sh counts` to restore the three counting kernels without the core batch. Modes `u16` and `u8` restore the earlier two-kernel and one-kernel builds. Use `bash tools/build_count.sh c` to reverse all three patches and rebuild the C path. Run the Zig command again to restore the hybrid build. Keep all candidate build commands in this script so bootstrap and final binaries link the same objects.
 
 ## 🧪 Verify and measure
 
