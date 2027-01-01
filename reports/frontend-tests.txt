@@ -1,0 +1,110 @@
+Zython front end, CPython ee496ee14194dd3a3f86047d8697ebd07f90e708
+Linux x86-64 glibc, non-debug GIL, JIT disabled. Commands in AGENTS.md and reports/frontend.md.
+Project tests
+base
+----------------------------------------------------------------------
+Ran 25 tests in 1.619s
+
+OK
+candidate
+----------------------------------------------------------------------
+Ran 25 tests in 1.430s
+
+OK
+
+Focused CPython tests including test_peg_generator without CPU resource
+base
+
+Total duration: 20.2 sec
+Total tests: run=3,890 skipped=119
+Total test files: run=36/37 resource_denied=1
+Result: SUCCESS
+candidate
+
+Total duration: 17.9 sec
+Total tests: run=3,890 skipped=119
+Total test files: run=36/37 resource_denied=1
+Result: SUCCESS
+
+PEG generator with CPU resource. Initial 33 extension failures fixed by scoping the switch. Final runtime uses original PEG.
+
+Total duration: 1 min 2 sec
+Total tests: run=140
+Total test files: run=1/1
+Result: SUCCESS
+
+Total duration: 50.5 sec
+Total tests: run=140
+Total test files: run=1/1
+Result: SUCCESS
+Matching PEG cases 140
+
+Default CPython suites
+base
+459 tests OK.
+
+Total duration: 6 min 22 sec
+Total tests: run=51,693 skipped=3,208
+Total test files: run=556/565 skipped=97 resource_denied=9
+Result: SUCCESS
+candidate
+459 tests OK.
+
+Total duration: 6 min 33 sec
+Total tests: run=51,693 skipped=3,208
+Total test files: run=556/565 skipped=97 resource_denied=9
+Result: SUCCESS
+files 565 565
+JUnit cases 51693 51693
+summary lines 2 2
+
+Native and integration
+Identical built-in names and 86 module configuration entries
+   49384 .work/frontend/base.out
+    1526 .work/frontend/base-library.out
+   49384 .work/frontend/candidate.out
+    1526 .work/frontend/candidate-library.out
+  101820 total
+Native checks and all transcript comparisons passed.
+Linker wrappers observed tokenizer results and removed NOPs
+Core checks
+ReleaseSafe passed
+ReleaseFast passed
+18980 numeric cases
+16 CLI cases matched
+7000 matching transcript lines
+String kernel checks in ReleaseSafe and ReleaseFast
+1/2 count_u16.test.all matches and same low byte across reduction boundaries...OK
+2/2 count_u16.test.unaligned vector loads and tails match a scalar scan...OK
+All 2 tests passed.
+1/2 count_u32.test.dense matches across batches preserve all code point bits...OK
+2/2 count_u32.test.each alignment and tail matches a scalar scan...OK
+All 2 tests passed.
+1/2 count_u8.test.all matches at vector and accumulator boundaries...OK
+2/2 count_u8.test.unaligned slices with nonuniform lanes and scalar tails...OK
+All 2 tests passed.
+1/2 count_u16.test.all matches and same low byte across reduction boundaries...OK
+2/2 count_u16.test.unaligned vector loads and tails match a scalar scan...OK
+All 2 tests passed.
+1/2 count_u32.test.dense matches across batches preserve all code point bits...OK
+2/2 count_u32.test.each alignment and tail matches a scalar scan...OK
+All 2 tests passed.
+1/2 count_u8.test.all matches at vector and accumulator boundaries...OK
+2/2 count_u8.test.unaligned slices with nonuniform lanes and scalar tails...OK
+All 2 tests passed.
+Rollback tests
+zig
+----------------------------------------------------------------------
+Ran 25 tests in 3.603s
+
+OK
+text
+----------------------------------------------------------------------
+Ran 25 tests in 3.929s
+
+OK
+c
+----------------------------------------------------------------------
+Ran 25 tests in 3.180s
+
+OK

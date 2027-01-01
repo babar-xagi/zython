@@ -58,7 +58,7 @@ def workloads():
     }
 
 
-def sample(fn, seconds):
+def sample(fn, seconds, top=8):
     """Linux/glibc profil counters for the main executable only, no DSOs."""
     exe = Path(sys.executable).resolve()
     maps = Path("/proc/self/maps").read_text().splitlines()
@@ -98,7 +98,7 @@ def sample(fn, seconds):
     by_name = Counter()
     for (_, n), name, loc in zip(hits, lines[::2], lines[1::2], strict=True):
         by_name[f"{Path(loc.split(':')[0]).name}/{name}"] += n
-    return {"exe_samples": by_name.total(), "top": by_name.most_common(8)}
+    return {"exe_samples": by_name.total(), "top": by_name.most_common(top)}
 
 
 def measure(fn):
