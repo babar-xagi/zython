@@ -54,7 +54,11 @@ The [first batch](reports/core.md) replaces ten C objects on the pinned Linux bu
 
 The [real-file profile](reports/frontend.md) guided seven object replacements and two partial ports. Normal token scanning, indentation, numbers, lexer state, tokenizer views, ASDL constructors and future flags use Zig. The interpreter and standalone extensions retain C PEG lookups after a slower Zig pilot. The interpreter also uses Zig for the tokenizer result tuple and one CFG compaction pass. Use `text` to roll back this batch.
 
-The generated parser, string internals, most AST constructors, symbol analysis, code generation and the rest of the compiler remain pending. Check the standard library at two optimization levels, including line and exception tables, and run the PEG generator with CPU resources enabled. Phases 2–4 remain open.
+### 🧩 Parser input and memo insertion
+
+The [parser input profile](reports/input.md) guided four more object replacements and a partial port of `Parser/pegen.c`. Zig handles source decoding, tokenizer diagnostics, string scanning and literal parsing. PEG insertion and update share the arena allocator. The NAME node path inlines identifier caching and memo insertion. Cache misses still call the C identifier constructor. Use `frontend` for the previous hybrid. Of 491 tracked C files, 29 are verified for this configuration, three are partial and 459 remain unported.
+
+Next, profile file and readline sources in `Parser/tokenizer/reader.c`. The generated parser, PEG lookups, identifier construction, most AST constructors, symbol analysis, code generation and the rest of the compiler remain pending. Check the standard library at two optimization levels, including line and exception tables, and run the PEG generator with CPU resources enabled. Phases 2–4 remain open.
 
 ## 📋 Coverage and review
 

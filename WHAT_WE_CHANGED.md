@@ -2,6 +2,17 @@
 
 Read this record with [AGENTS.md](AGENTS.md) before implementing a change. Newest entries come first. The [tracker](migration.tsv) records per-file status.
 
+## 🧩 Phase 3 · 2027-01-01 · Parser input and PEG memo insertion
+
+| Area | Evidence |
+| --- | --- |
+| Scope | [Pinned sources and implementation map](reports/input.md) · Four C objects replaced for string scanning, literal parsing, tokenizer diagnostics and decoding. `Parser/pegen.c` remains partial. |
+| Profile | [Event counts](reports/input-events.json) · Four library files required 100,393 memo inserts and 7,172 identifier requests. The cache served 5,927 requests. |
+| Implementation | [Zig insertion, update, identifier cache and NAME nodes](src/frontend/insert.zig) use [shared arena allocation](src/text/arena_alloc.zig) and bounded byte comparisons. [The adapter](patches/input.patch) leaves identifier construction, normalization, interning and standalone PEG builds in C. |
+| Performance | Paired medians against C across three runs were 1.070–1.130× for memo insertion, 1.115–1.128× for repeated names and 1.019–1.036× for the four-file parser. Distinct names showed no reliable gain. [21 paired rounds](reports/input-data.json) · [21 more](reports/input-repeat.json) · [Initial cache regression](reports/input-pilot.json) |
+| Tests | [Test record](reports/input-tests.txt) · 32 project tests, 140 CPU-enabled PEG cases, 1,526 library hashes and 51,693 official cases matched. Both suites had 459 files pass, 97 skipped and 9 resource denials. The initial C timer failure passed three isolated checks and a fresh full run. |
+| Limits and rollback | Pinned Linux x86-64 glibc release GIL build. Use `bash tools/build_count.sh frontend` to restore 25 object replacements. Next, profile `Parser/tokenizer/reader.c` on file and readline sources. |
+
 ## 🔬 Phases 3–4 · 2026-12-31 to 2027-01-01 · Lexer and compiler batch
 
 | Area | Evidence |

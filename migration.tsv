@@ -967,20 +967,20 @@ Parser/lexer/lexer_internal.h	Front end	planned	-	-
 Parser/lexer/number.c	Front end	verified	src/frontend/number.zig	reports/frontend.md (Linux x86-64 glibc, non-debug GIL)
 Parser/lexer/state.c	Front end	verified	src/frontend/state.zig	reports/frontend.md (Linux x86-64 glibc, non-debug GIL)
 Parser/lexer/state.h	Front end	planned	-	-
-Parser/lexer/string.c	Front end	planned	-	-
+Parser/lexer/string.c	Front end	verified	src/frontend/string.zig	reports/input.md (Linux x86-64 glibc, non-debug GIL)
 Parser/myreadline.c	Front end	planned	-	-
 Parser/parser.c	Generator review	planned	-	-
 Parser/parser_invalid.c	Generator review	planned	-	-
 Parser/peg_api.c	Front end	verified	src/text/peg_api.zig	reports/text.md (Linux x86-64 glibc, non-debug GIL)
-Parser/pegen.c	Front end	planned	-	reports/frontend.md (slower Zig lookup pilot rejected)
+Parser/pegen.c	Front end	partially ported	src/frontend/insert.zig	reports/input.md (Linux x86-64 glibc, non-debug GIL)
 Parser/pegen.h	Front end	planned	-	-
 Parser/pegen_errors.c	Front end	planned	-	-
-Parser/string_parser.c	Front end	planned	-	-
+Parser/string_parser.c	Front end	verified	src/frontend/string_parser.zig	reports/input.md (Linux x86-64 glibc, non-debug GIL)
 Parser/string_parser.h	Front end	planned	-	-
 Parser/token.c	Front end	verified	src/text/token.zig	reports/text.md (Linux x86-64 glibc, non-debug GIL)
 Parser/tokenizer/api.c	Front end	verified	src/frontend/api.zig	reports/frontend.md (Linux x86-64 glibc, non-debug GIL)
-Parser/tokenizer/decoder.c	Front end	planned	-	-
-Parser/tokenizer/helpers.c	Front end	planned	-	-
+Parser/tokenizer/decoder.c	Front end	verified	src/frontend/decoder.zig	reports/input.md (Linux x86-64 glibc, non-debug GIL)
+Parser/tokenizer/helpers.c	Front end	verified	src/frontend/helpers.zig	reports/input.md (Linux x86-64 glibc, non-debug GIL)
 Parser/tokenizer/helpers.h	Front end	planned	-	-
 Parser/tokenizer/reader.c	Front end	planned	-	-
 Parser/tokenizer/reader.h	Front end	planned	-	-

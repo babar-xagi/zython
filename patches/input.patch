@@ -1,0 +1,41 @@
+diff --git a/Parser/pegen.c b/Parser/pegen.c
+index edc54c1..2ef87de 100644
+--- a/Parser/pegen.c
++++ b/Parser/pegen.c
+@@ -89,6 +89,7 @@ _PyPegen_byte_offset_to_character_offset(PyObject *line, Py_ssize_t col_offset)
+     return _PyPegen_byte_offset_to_character_offset_raw(str, col_offset);
+ }
+
++#ifndef ZYTHON_INPUT
+ // Here, mark is the start of the node, while p->mark is the end.
+ // If node==NULL, they should be the same.
+ int
+@@ -134,6 +135,7 @@ _PyPegen_update_memo(Parser *p, int mark, int type, void *node)
+     // Insert new node.
+     return _PyPegen_insert_memo(p, mark, type, node);
+ }
++#endif
+
+ static int
+ init_normalization(Parser *p)
+@@ -708,6 +710,7 @@ _PyPegen_new_identifier(Parser *p, const char *n)
+     return NULL;
+ }
+
++#ifndef ZYTHON_INPUT
+ // Return an arena-owned identifier; callers borrow the reference.
+ static PyObject *
+ get_cached_identifier(Parser *p, PyObject *bytes)
+@@ -794,6 +797,12 @@ _PyPegen_name_from_token(Parser *p, Token* t)
+     }
+     return result;
+ }
++#else
++_Static_assert(IDENTIFIER_CACHE_SIZE == 2048 && IDENTIFIER_CACHE_MAX_PROBES == 8,
++               "Zython identifier cache geometry");
++extern expr_ty zython_name_from_token(Parser *, Token *);
++#define _PyPegen_name_from_token zython_name_from_token
++#endif
+
+ expr_ty
+ _PyPegen_name_token(Parser *p)
