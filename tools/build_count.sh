@@ -10,14 +10,14 @@ grep -Eq '^srcdir=[[:space:]]+\.\./candidate-src$' "$build/Makefile"
 
 mode=${1:-zig}
 case "$mode" in
-    zig|text|core|counts|u16|u8) [[ $(uname -sm) == "Linux x86_64" && $(zig version) == 0.17.1 ]] ;;
+    zig|frontend|text|core|counts|u16|u8) [[ $(uname -sm) == "Linux x86_64" && $(zig version) == 0.17.1 ]] ;;
     c) ;;
-    *) echo 'Usage: bash tools/build_count.sh [zig|text|core|counts|u16|u8|c]' >&2; exit 2 ;;
+    *) echo 'Usage: bash tools/build_count.sh [zig|frontend|text|core|counts|u16|u8|c]' >&2; exit 2 ;;
 esac
 
 # Each named width restores the hybrid through that migration step.
 enabled() {
-    [[ $mode == zig || $mode == text || $mode == core || $mode == counts || $mode == "$1" || ($mode == u16 && $1 == u8) ]]
+    [[ $mode == zig || $mode == frontend || $mode == text || $mode == core || $mode == counts || $mode == "$1" || ($mode == u16 && $1 == u8) ]]
 }
 
 objects=()
@@ -44,7 +44,7 @@ done
 build_core() {
     local name obj unit folder dep module
     make -C "$build" -f Makefile -f ../../tools/core.mk zython-config
-    if [[ $mode == zig || $mode == text ]]; then
+    if [[ $mode == zig || $mode == frontend || $mode == text ]]; then
         python3 -B tools/token_data.py >> "$build/config.zig"
         make -C "$build" -f Makefile -f ../../tools/core.mk zython_bridge.o
         zig build-obj src/text/bounded.zig -mcpu baseline -fllvm -O ReleaseFast \
@@ -87,7 +87,7 @@ exports() {
 core=(pyctype pystrcmp mystrtoul getopt getcompiler getcopyright getplatform getversion pymath pyfpe)
 
 patch=$PWD/patches/bounded.patch
-if [[ $mode == zig || $mode == text ]]; then
+if [[ $mode == zig || $mode == frontend || $mode == text ]]; then
     core+=(Python/mysnprintf Python/pystrhex Python/suggestions Python/pyarena
            Python/object_stack Parser/peg_api Parser/token Parser/tokenizer/source)
     objects+=(zython_bounded.o zython_bridge.o)
@@ -101,7 +101,7 @@ else
 fi
 
 patch=$PWD/patches/frontend.patch
-if [[ $mode == zig ]]; then
+if [[ $mode == zig || $mode == frontend ]]; then
     if ! git -C "$src" apply --reverse --check "$patch" 2>/dev/null; then
         git -C "$src" apply "$patch"
     fi
@@ -123,6 +123,24 @@ else
     git -C "$src" apply --check "$patch"
 fi
 
+patch=$PWD/patches/input.patch
+if [[ $mode == zig ]]; then
+    if ! git -C "$src" apply --reverse --check "$patch" 2>/dev/null; then
+        git -C "$src" apply "$patch"
+    fi
+    core+=(frontend:Parser/lexer/string frontend:Parser/string_parser
+           frontend:Parser/tokenizer/helpers frontend:Parser/tokenizer/decoder)
+    make -C "$build" -f Makefile -f ../../tools/core.mk zython_input_bridge.o
+    zig build-obj -mcpu baseline -fllvm -O ReleaseFast -fPIC --dep c --dep arena \
+        -Mroot=src/frontend/insert.zig -Mc="$build/frontend.zig" \
+        -Marena=src/text/arena_alloc.zig -femit-bin="$build/zython_insert.o"
+    objects+=(zython_input_bridge.o zython_insert.o)
+elif git -C "$src" apply --reverse --check "$patch" 2>/dev/null; then
+    git -C "$src" apply --reverse "$patch"
+else
+    git -C "$src" apply --check "$patch"
+fi
+
 # The bootstrap executables and libpython share OBJECT_OBJS.
 if [[ $mode == c ]]; then
     make -C "$build" -j6
@@ -130,7 +148,11 @@ else
     sed "s/^OBJECT_OBJS=/OBJECT_OBJS= ${objects[*]} /" \
         "$build/Makefile" > "$build/Makefile.zython"
     grep -q "^OBJECT_OBJS= ${objects[*]} " "$build/Makefile.zython"
-    if [[ $mode == zig || $mode == text || $mode == core ]]; then build_core; fi
+    if [[ $mode == zig || $mode == frontend || $mode == text || $mode == core ]]; then build_core; fi
+    if [[ $mode == zig ]]; then
+        # Standalone parser extensions still need the original C functions.
+        echo 'Parser/pegen.o: private PY_CORE_CFLAGS += -DZYTHON_INPUT' >> "$build/Makefile.zython"
+    fi
     make -C "$build" -f Makefile.zython -j6
 fi
 symbols=$(nm "$build/python")

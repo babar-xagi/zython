@@ -1,0 +1,140 @@
+Parser input and PEG memo insertion | CPython ee496ee14194dd3a3f86047d8697ebd07f90e708
+Linux x86-64 glibc, non-debug GIL. Commands in AGENTS.md and reports/input.md.
+
+Initial C suite failure
+File "Lib/test/test_os/test_os.py", line 4404, in test_timerfd_select
+AssertionError: 7 != 1
+Result: FAILURE
+Isolated C reruns
+Ran 1 test in 0.501s
+OK
+Ran 1 test in 0.501s
+OK
+Ran 1 test in 0.501s
+OK
+
+base-project.log
+----------------------------------------------------------------------
+Ran 32 tests in 1.622s
+
+OK
+
+candidate-project.log
+----------------------------------------------------------------------
+Ran 32 tests in 1.576s
+
+OK
+
+base-focus.log
+Using random seed: 42
+Total duration: 25.6 sec
+Total tests: run=4,402 skipped=138
+Total test files: run=42/43 resource_denied=1
+Result: SUCCESS
+
+candidate-focus.log
+Using random seed: 42
+Total duration: 19.6 sec
+Total tests: run=4,402 skipped=138
+Total test files: run=42/43 resource_denied=1
+Result: SUCCESS
+
+base-peg.log
+Using random seed: 42
+1 test OK.
+Total duration: 29.5 sec
+Total tests: run=140
+Total test files: run=1/1
+Result: SUCCESS
+
+candidate-peg.log
+Using random seed: 42
+1 test OK.
+Total duration: 24.8 sec
+Total tests: run=140
+Total test files: run=1/1
+Result: SUCCESS
+
+base.log
+Using random seed: 42
+459 tests OK.
+Total duration: 6 min 23 sec
+Total tests: run=51,693 skipped=3,208
+Total test files: run=556/565 skipped=97 resource_denied=9
+Result: SUCCESS
+
+candidate.log
+Using random seed: 42
+459 tests OK.
+Total duration: 5 min 55 sec
+Total tests: run=51,693 skipped=3,208
+Total test files: run=556/565 skipped=97 resource_denied=9
+Result: SUCCESS
+
+files 565 565
+JUnit cases 51693 51693
+summary lines 2 2
+Matching PEG cases 140
+Matching library hashes 1526
+Checked 116 modules (37 built-in, 69 shared, 1 n/a on linux-x86_64, 1 disabled, 8 missing, 0 failed on import)
+
+Front end and parser input, ReleaseSafe and ReleaseFast
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+OK
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+OK
+Native checks and all transcript comparisons passed.
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.027s
+
+OK
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.027s
+
+OK
+  14745 base.out
+      9 base.err
+  14754 total
+Native input checks, modules and transcripts match.
+_PyLexer_scan_string
+_PyPegen_insert_memo
+_PyPegen_insert_memo_direct
+_PyPegen_parse_string
+_PyTok_PrepareString
+_PyTokenizer_ensure_utf8
+zython_name_from_token
+
+Counting, text and core
+All 2 tests passed.
+All 2 tests passed.
+All 2 tests passed.
+All 2 tests passed.
+All 2 tests passed.
+All 2 tests passed.
+Ran 5 tests in 0.694s
+OK
+Ran 5 tests in 0.281s
+OK
+ReleaseSafe passed
+ReleaseFast passed
+18980 numeric cases
+16 CLI cases matched
+
+Rollback cycle on the verified sources
+frontend
+Ran 32 tests in 1.568s
+OK
+c
+Ran 32 tests in 1.817s
+OK
+zig
+Ran 32 tests in 1.603s
+OK

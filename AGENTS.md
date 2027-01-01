@@ -1,6 +1,6 @@
 # 🧭 Zython developer and agent guide
 
-Before every implementation read this guide, [WHAT_WE_CHANGED.md](WHAT_WE_CHANGED.md), [MIGRATION.md](MIGRATION.md), the relevant [tracker rows](migration.tsv), the [Unicode profile](reports/unicode.md), [four-byte results](reports/count-u32.md), the [core batch report](reports/core.md), the [text batch report](reports/text.md) and the [front-end profile](reports/frontend.md). Verify the checkout matches the records before coding.
+Before every implementation read this guide, [WHAT_WE_CHANGED.md](WHAT_WE_CHANGED.md), [MIGRATION.md](MIGRATION.md), the relevant [tracker rows](migration.tsv), the [Unicode profile](reports/unicode.md), [four-byte results](reports/count-u32.md), the [core batch report](reports/core.md), the [text batch report](reports/text.md), the [front-end profile](reports/frontend.md) and the [parser input report](reports/input.md). Verify the checkout matches the records before coding.
 
 ## 🎯 Mission and status
 
@@ -11,7 +11,8 @@ Move CPython to Zig in small, measured steps. Preserve Python semantics, excepti
 - **Phase 2** · [Ten core helpers](reports/core.md) in [src/core](src/core) replace matching C objects on Linux x86-64 glibc. The full build mode is `zig`. Use `counts` for the three earlier kernels alone.
 - **Text and parser batch** · [Eight more C objects](reports/text.md) plus bounded counts at 256 elements. Use `bash tools/build_count.sh core` to remove this batch. Preserve [macro access](src/text/bridge.c) and [grammar-derived inputs](tools/token_data.py).
 - **Front end** · [Seven lexer, tokenizer and AST objects](reports/frontend.md) plus two partial ports in [src/frontend](src/frontend). Use `bash tools/build_count.sh text` for the previous hybrid. Keep the original PEG lookups for the interpreter and standalone extensions. Their Zig pilot slowed parsing.
-- **Next** · Profile identifier construction and PEG memo insertion. Measure parser-only costs separately from Python AST conversion. Keep the generated grammar and remaining CFG passes in C until verified.
+- **Parser input** · [Four more C objects](reports/input.md) plus PEG insertion, updates, NAME nodes and the identifier cache. Retain C for identifier decoding, normalization and interning. Use `bash tools/build_count.sh frontend` to restore the preceding 25-object hybrid.
+- **Next** · Profile `Parser/tokenizer/reader.c` with file and readline sources. Measure decoding, buffering and parser-only costs separately from Python AST conversion. Keep the generated grammar and remaining CFG passes in C until verified.
 - **Later** · Helpers, parser, compiler, objects and memory, execution and startup, modules, platforms and cutover. Follow the [phase gates](MIGRATION.md).
 
 ## 🔒 Workspace boundaries
@@ -49,6 +50,7 @@ Run from the Zython root after [building both interpreters](README.md). Use a fr
 set -euo pipefail
 zig fmt --check src/stringlib/*.zig src/core/*.zig src/text/*.zig src/frontend/*.zig
 bash tests/verify_frontend.sh
+bash tests/verify_input.sh
 bash tests/verify_text.sh
 bash tests/verify_core.sh
 .work/base/python tests/verify_core.py
@@ -69,7 +71,8 @@ for side in base candidate; do
       test_capi.test_unicode test_cmd_line test_sys test_math test_float \
       test_tokenize test_ast test_grammar test_binascii test_fstring test_gc test_audit test_exceptions \
       test_peg_generator test_compiler_codegen test_compiler_assemble test_dis test_tstring \
-      test_future_stmt test_syntax test_symtable test_codeop test_traceback test_compileall > "$logs/$side-focus.log" 2>&1
+      test_future_stmt test_syntax test_symtable test_codeop test_traceback test_compileall \
+      test_string_literals test_source_encoding test_utf8source test_codecs test_int_literal test_multibytecodec > "$logs/$side-focus.log" 2>&1
     ./python -m test -u cpu --randseed 42 test_peg_generator \
       --junit-xml "$logs/$side-peg.xml" > "$logs/$side-peg.log" 2>&1
     ./python -m test -j6 --randseed 42 --timeout 300 \
@@ -82,5 +85,5 @@ cmp "$logs/base-library.out" "$logs/candidate-library.out"
 ```
 
 - **Integration** · Ensure the intended candidate path executes using tracing or instrumentation. Check fallback builds, stdout, stderr, exception types, exit codes, imports, scripts, extensions and edge cases. Exercise the full Zig test target once present. Review focused logs, reruns, environment changes and failures manually.
-- **Performance** · Follow the [front-end protocol](reports/frontend.md), [text protocol](reports/text.md), [core protocol](reports/core.md), [four-byte protocol](reports/count-u32.md), [two-byte protocol](reports/unicode.md) or [one-byte protocol](reports/phase-1.md). Interleave fresh processes on an idle machine. Match CPU, compiler flags, GIL, JIT, PGO/LTO, modules and hash seed. Compare spread, control timings, startup, memory and application impact. Recheck outliers. Reject unexplained regressions or gains within noise. Use pyperformance for broader claims.
+- **Performance** · Follow the [parser input protocol](reports/input.md), [front-end protocol](reports/frontend.md), [text protocol](reports/text.md), [core protocol](reports/core.md), [four-byte protocol](reports/count-u32.md), [two-byte protocol](reports/unicode.md) or [one-byte protocol](reports/phase-1.md). Interleave fresh processes on an idle machine. Match CPU, compiler flags, GIL, JIT, PGO/LTO, modules and hash seed. Compare spread, control timings, startup, memory and application impact. Recheck outliers. Reject unexplained regressions or gains within noise. Use pyperformance for broader claims.
 - **Evidence** · Publish commands, environment, raw timings, test summaries, compatibility limits and rollback. Record unmeasured fields explicitly. Never mark a whole file verified while any implementation in it remains pending.

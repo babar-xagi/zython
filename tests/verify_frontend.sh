@@ -22,7 +22,7 @@ zig translate-c -lc -DPy_BUILD_CORE -DNDEBUG -I"$build" -I.work/candidate-src/In
     | cmp - "$build/frontend.zig"
 for mode in ReleaseSafe ReleaseFast; do
     zig build-obj -mcpu baseline -fllvm -O "$mode" -fPIC -fcompiler-rt \
-        --dep c -Mroot="$dir/root.zig" -Mc="$build/frontend.zig" -femit-bin="$dir/$mode.o"
+        --dep c --dep arena -Mroot="$dir/root.zig" -Mc="$build/frontend.zig" -Marena=src/text/arena_alloc.zig -femit-bin="$dir/$mode.o"
     gcc -Wl,-E "$build/Programs/python.o" "$dir/$mode.o" \
         "$build/libpython3.16.a" -ldl -lm -o "$build/frontend-$mode"
     "$build/frontend-$mode" -m unittest discover -s tests -p test_frontend.py
