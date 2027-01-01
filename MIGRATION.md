@@ -48,7 +48,13 @@ The [one-byte](patches/count_u8.patch), [two-byte](patches/count_u16.patch) and 
 
 ## ⚙️ Phase 2 helpers
 
-The [first batch](reports/core.md) replaces ten C objects on the pinned Linux build. The build checks symbol contracts for each object before linking. Use `counts` for the previous hybrid. The [text batch](reports/text.md) adds eight C object replacements and a bounded scan. This includes the first three front-end objects. The rest of the parser and lexer stay in C. Use `core` to undo the text batch. Profile compile costs before extending coverage. Phases 2 and 3 remain open.
+The [first batch](reports/core.md) replaces ten C objects on the pinned Linux build. The build checks symbol contracts for each object before linking. Use `counts` for the previous hybrid. The [text batch](reports/text.md) adds eight C object replacements and a bounded scan. This includes the first three front-end objects. Use `core` to undo the text batch.
+
+## 🧩 Phases 3 and 4 · Front end and compiler
+
+The [real-file profile](reports/frontend.md) guided seven object replacements and two partial ports. Normal token scanning, indentation, numbers, lexer state, tokenizer views, ASDL constructors and future flags use Zig. The interpreter and standalone extensions retain C PEG lookups after a slower Zig pilot. The interpreter also uses Zig for the tokenizer result tuple and one CFG compaction pass. Use `text` to roll back this batch.
+
+The generated parser, string internals, most AST constructors, symbol analysis, code generation and the rest of the compiler remain pending. Check the standard library at two optimization levels, including line and exception tables, and run the PEG generator with CPU resources enabled. Phases 2–4 remain open.
 
 ## 📋 Coverage and review
 

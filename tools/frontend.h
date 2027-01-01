@@ -1,0 +1,8 @@
+#include "Python.h"
+#include "pycore_ast.h"
+#include "pycore_symtable.h"
+#include "pycore_token.h"
+#include "lexer/lexer_internal.h"
+#include "tokenizer/reader_internal.h"
+#include "tokenizer/reader.h"
+#include "tokenizer/helpers.h"

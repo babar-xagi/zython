@@ -1,0 +1,97 @@
+diff --git a/Python/Python-tokenize.c b/Python/Python-tokenize.c
+index 951d497..73cf602 100644
+--- a/Python/Python-tokenize.c
++++ b/Python/Python-tokenize.c
+@@ -323,7 +323,10 @@ tokenizeriter_next_impl(tokenizeriterobject *self)
+         }
+     }
+
+-    result = Py_BuildValue("(iN(nn)(nn)O)", type, str, lineno, col_offset, end_lineno, end_col_offset, line);
++    extern PyObject *zython_token_result(int, PyObject *, Py_ssize_t, Py_ssize_t,
++                                         Py_ssize_t, Py_ssize_t, PyObject *);
++    result = zython_token_result(type, str, lineno, col_offset,
++                                 end_lineno, end_col_offset, line);
+ exit:
+     _PyToken_Free(&token);
+     if (type == ENDMARKER) {
+diff --git a/Python/flowgraph.c b/Python/flowgraph.c
+index fdaba0b..e791c3b 100644
+--- a/Python/flowgraph.c
++++ b/Python/flowgraph.c
+@@ -1058,66 +1058,16 @@ remove_unreachable(basicblock *entryblock) {
+     return SUCCESS;
+ }
+
+-static int
+-basicblock_remove_redundant_nops(basicblock *bb) {
+-    /* Remove NOPs when legal to do so. */
+-    int dest = 0;
+-    int prev_lineno = -1;
+-    for (int src = 0; src < bb->b_iused; src++) {
+-        int lineno = bb->b_instr[src].i_loc.lineno;
+-        if (bb->b_instr[src].i_opcode == NOP) {
+-            /* Eliminate no-op if it doesn't have a line number */
+-            if (lineno < 0) {
+-                continue;
+-            }
+-            /* or, if the previous instruction had the same line number. */
+-            if (prev_lineno == lineno) {
+-                continue;
+-            }
+-            /* or, if the next instruction has same line number or no line number */
+-            if (src < bb->b_iused - 1) {
+-                int next_lineno = bb->b_instr[src+1].i_loc.lineno;
+-                if (next_lineno == lineno) {
+-                    continue;
+-                }
+-                if (next_lineno < 0) {
+-                    bb->b_instr[src+1].i_loc = bb->b_instr[src].i_loc;
+-                    continue;
+-                }
+-            }
+-            else {
+-                basicblock *next = next_nonempty_block(bb->b_next);
+-                /* or if last instruction in BB and next BB has same line number */
+-                if (next) {
+-                    location next_loc = NO_LOCATION;
+-                    for (int next_i=0; next_i < next->b_iused; next_i++) {
+-                        cfg_instr *instr = &next->b_instr[next_i];
+-                        if (instr->i_opcode == NOP && instr->i_loc.lineno < 0) {
+-                            /* Skip over NOPs without a location, they will be removed */
+-                            continue;
+-                        }
+-                        next_loc = instr->i_loc;
+-                        break;
+-                    }
+-                    if (lineno == next_loc.lineno) {
+-                        continue;
+-                    }
+-                }
+-            }
+-
+-        }
+-        if (dest != src) {
+-            bb->b_instr[dest] = bb->b_instr[src];
+-        }
+-        dest++;
+-        prev_lineno = lineno;
+-    }
+-    assert(dest <= bb->b_iused);
+-    int num_removed = bb->b_iused - dest;
+-    bb->b_iused = dest;
+-    memset(&bb->b_instr[dest], 0, sizeof(cfg_instr) * num_removed);
+-    return num_removed;
+-}
++_Static_assert(NOP == 25 && sizeof(cfg_instr) == 40 &&
++               offsetof(cfg_instr, i_opcode) == 0 &&
++               offsetof(cfg_instr, i_loc) == 8 &&
++               offsetof(cfg_instr, i_target) == 24 &&
++               offsetof(cfg_instr, i_except) == 32 &&
++               offsetof(basicblock, b_instr) == 24 &&
++               offsetof(basicblock, b_next) == 32 &&
++               offsetof(basicblock, b_iused) == 40, "Zython CFG layout");
++extern int zython_compact_nops(basicblock *);
++#define basicblock_remove_redundant_nops zython_compact_nops
+
+ static int
+ remove_redundant_nops(cfg_builder *g) {

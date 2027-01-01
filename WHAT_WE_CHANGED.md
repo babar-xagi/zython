@@ -2,6 +2,19 @@
 
 Read this record with [AGENTS.md](AGENTS.md) before implementing a change. Newest entries come first. The [tracker](migration.tsv) records per-file status.
 
+## 🔬 Phases 3–4 · 2026-12-31 to 2027-01-01 · Lexer and compiler batch
+
+| Area | Evidence |
+| --- | --- |
+| Scope | [Source map and profile](reports/frontend.md) · Seven C objects replaced in [src/frontend](src/frontend). Two more files use Zig for tokenizer result construction and CFG NOP compaction. |
+| Integration | [Header bindings](tools/frontend.h), [adapter](patches/frontend.patch) and [driver](tools/build_count.sh) preserve borrowed views, reference ownership, token spans, future flags and line events. |
+| Decision | The initial PEG lookup pilot slowed compilation and broke standalone extension linking. Corrected the extension boundary and then restored C PEG after isolated measurements. |
+| Performance | First tokenizer medians were 10.16 ms in C, 10.75 ms in prior Zython and 7.73 ms in this build. Paired gains were 1.31× and 1.34× respectively. A repeat gave 1.22× and 1.26×. Mixed AST timings need monitoring. No consistent compiler gain. |
+| Verification | [Test evidence](reports/frontend-tests.txt) · All 565 file and 51,693 case outcomes matched. All 140 CPU-enabled PEG cases passed. All 1,526 library code hashes matched. |
+| Limits | Linux x86-64 glibc, release GIL only. The original CPython checkout is unchanged. 25 of 491 C files verified on this build. |
+| Rollback | Run `bash tools/build_count.sh text` for the previous hybrid or `c` for pure C. Use `zig` for the current batch. |
+| Next | Profile identifier construction and PEG memo insertion separately from Python AST conversion. |
+
 ## 🧩 Phase 2 · 2026-12-31 · Text and parser batch
 
 | Area | Evidence |

@@ -961,24 +961,24 @@ Objects/unicodetype_db.h	Objects and memory	planned	-	-
 Objects/unionobject.c	Objects and memory	planned	-	-
 Objects/weakrefobject.c	Objects and memory	planned	-	-
 Parser/action_helpers.c	Front end	planned	-	-
-Parser/lexer/layout.c	Front end	planned	-	-
-Parser/lexer/lexer.c	Front end	planned	-	-
+Parser/lexer/layout.c	Front end	verified	src/frontend/layout.zig	reports/frontend.md (Linux x86-64 glibc, non-debug GIL)
+Parser/lexer/lexer.c	Front end	verified	src/frontend/lexer.zig	reports/frontend.md (Linux x86-64 glibc, non-debug GIL)
 Parser/lexer/lexer_internal.h	Front end	planned	-	-
-Parser/lexer/number.c	Front end	planned	-	-
-Parser/lexer/state.c	Front end	planned	-	-
+Parser/lexer/number.c	Front end	verified	src/frontend/number.zig	reports/frontend.md (Linux x86-64 glibc, non-debug GIL)
+Parser/lexer/state.c	Front end	verified	src/frontend/state.zig	reports/frontend.md (Linux x86-64 glibc, non-debug GIL)
 Parser/lexer/state.h	Front end	planned	-	-
 Parser/lexer/string.c	Front end	planned	-	-
 Parser/myreadline.c	Front end	planned	-	-
 Parser/parser.c	Generator review	planned	-	-
 Parser/parser_invalid.c	Generator review	planned	-	-
 Parser/peg_api.c	Front end	verified	src/text/peg_api.zig	reports/text.md (Linux x86-64 glibc, non-debug GIL)
-Parser/pegen.c	Front end	planned	-	-
+Parser/pegen.c	Front end	planned	-	reports/frontend.md (slower Zig lookup pilot rejected)
 Parser/pegen.h	Front end	planned	-	-
 Parser/pegen_errors.c	Front end	planned	-	-
 Parser/string_parser.c	Front end	planned	-	-
 Parser/string_parser.h	Front end	planned	-	-
 Parser/token.c	Front end	verified	src/text/token.zig	reports/text.md (Linux x86-64 glibc, non-debug GIL)
-Parser/tokenizer/api.c	Front end	planned	-	-
+Parser/tokenizer/api.c	Front end	verified	src/frontend/api.zig	reports/frontend.md (Linux x86-64 glibc, non-debug GIL)
 Parser/tokenizer/decoder.c	Front end	planned	-	-
 Parser/tokenizer/helpers.c	Front end	planned	-	-
 Parser/tokenizer/helpers.h	Front end	planned	-	-
@@ -1023,11 +1023,11 @@ Programs/emscripten_beforemain.c	Programs	planned	-	-
 Programs/python.c	Programs	planned	-	-
 Programs/test_frozenmain.h	Programs	planned	-	-
 Python/Python-ast.c	Generator review	planned	-	-
-Python/Python-tokenize.c	Runtime and compiler	planned	-	-
+Python/Python-tokenize.c	Runtime and compiler	partially ported	src/frontend/result.zig	reports/frontend.md (Linux x86-64 glibc, non-debug GIL)
 Python/_contextvars.c	Runtime and compiler	planned	-	-
 Python/_strptime.c	Runtime and compiler	planned	-	-
 Python/_warnings.c	Runtime and compiler	planned	-	-
-Python/asdl.c	Runtime and compiler	planned	-	-
+Python/asdl.c	Runtime and compiler	verified	src/frontend/asdl.zig	reports/frontend.md (Linux x86-64 glibc, non-debug GIL)
 Python/assemble.c	Runtime and compiler	planned	-	-
 Python/ast.c	Runtime and compiler	planned	-	-
 Python/ast_preprocess.c	Runtime and compiler	planned	-	-
@@ -1074,11 +1074,11 @@ Python/emscripten_syscalls.c	Runtime and compiler	planned	-	-
 Python/errors.c	Runtime and compiler	planned	-	-
 Python/executor_cases.c.h	Generator review	planned	-	-
 Python/fileutils.c	Runtime and compiler	planned	-	-
-Python/flowgraph.c	Runtime and compiler	planned	-	-
+Python/flowgraph.c	Runtime and compiler	partially ported	src/frontend/nops.zig	reports/frontend.md (Linux x86-64 glibc, non-debug GIL)
 Python/frame.c	Runtime and compiler	planned	-	-
 Python/frozen.c	Runtime and compiler	planned	-	-
 Python/frozenmain.c	Runtime and compiler	planned	-	-
-Python/future.c	Runtime and compiler	planned	-	-
+Python/future.c	Runtime and compiler	verified	src/frontend/future.zig	reports/frontend.md (Linux x86-64 glibc, non-debug GIL)
 Python/gc.c	Runtime and compiler	planned	-	-
 Python/gc_free_threading.c	Runtime and compiler	planned	-	-
 Python/gc_gil.c	Runtime and compiler	planned	-	-
